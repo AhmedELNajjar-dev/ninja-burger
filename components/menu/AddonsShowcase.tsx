@@ -155,14 +155,14 @@ export function AddonsShowcase({ addons, isLoggedIn }: AddonsShowcaseProps) {
         initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 16 }}
         animate={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
         transition={{ duration: 0.5, ease: BASE_EASE }}
-        className="bg-[#181818] border border-white/10 rounded-2xl p-4 sm:p-6 flex items-start gap-4"
+        className="bg-white dark:bg-[#181818] border border-gray-200 dark:border-white/10 shadow-card dark:shadow-none rounded-2xl p-4 sm:p-6 flex items-start gap-4"
       >
-        <div className="w-10 h-10 rounded-xl bg-[#272727] border border-white/10 flex items-center justify-center shrink-0 text-ninja-yellow">
+        <div className="w-10 h-10 rounded-xl bg-gray-100 dark:bg-[#272727] border border-gray-200 dark:border-white/10 flex items-center justify-center shrink-0 text-ninja-red dark:text-ninja-yellow">
           <Sparkle size={20} weight="fill" />
         </div>
         <div>
-          <h3 className="title-2 text-white">{t.addonsShowcaseTitle}</h3>
-          <p className="body-6 text-white/65 mt-1">{t.addonsShowcaseSubtitle}</p>
+          <h3 className="title-2 text-ninja-dark dark:text-white">{t.addonsShowcaseTitle}</h3>
+          <p className="body-6 text-gray-600 dark:text-white/65 mt-1">{t.addonsShowcaseSubtitle}</p>
         </div>
       </motion.div>
 
@@ -184,10 +184,10 @@ export function AddonsShowcase({ addons, isLoggedIn }: AddonsShowcaseProps) {
           return (
             <article
               key={addon.id}
-              className={`bg-[#181818] rounded-2xl p-4 border flex flex-col justify-between transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              className={`bg-white dark:bg-[#181818] rounded-2xl p-4 border shadow-card dark:shadow-none flex flex-col justify-between transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                 isAvailable
-                  ? 'border-white/10 hover:border-white/25'
-                  : 'border-white/10 opacity-60'
+                  ? 'border-gray-200 dark:border-white/10 hover:border-gray-300 dark:hover:border-white/25'
+                  : 'border-gray-200 dark:border-white/10 opacity-60'
               }`}
             >
               <div>
@@ -196,29 +196,29 @@ export function AddonsShowcase({ addons, isLoggedIn }: AddonsShowcaseProps) {
                     {emoji}
                   </span>
                   {!isAvailable ? (
-                    <span className="caption-4 text-red-300 bg-red-500/15 border border-red-500/30 px-2 py-0.5 rounded-full">
+                    <span className="caption-4 text-red-700 dark:text-red-300 bg-red-50 dark:bg-red-500/15 border border-red-200 dark:border-red-500/30 px-2 py-0.5 rounded-full">
                       {isArabic ? 'غير متوفر' : 'Out of stock'}
                     </span>
                   ) : hasOptions ? (
-                    <span className="caption-4 text-ninja-yellow bg-ninja-yellow/10 border border-ninja-yellow/30 px-2 py-0.5 rounded-full">
+                    <span className="caption-4 text-amber-700 dark:text-ninja-yellow bg-amber-50 dark:bg-ninja-yellow/10 border border-amber-200 dark:border-ninja-yellow/30 px-2 py-0.5 rounded-full">
                       {isArabic ? 'متعدد النكهات' : 'Multiple Flavors'}
                     </span>
                   ) : (
-                    <span className="caption-4 text-emerald-300 bg-emerald-500/15 border border-emerald-500/30 px-2 py-0.5 rounded-full">
+                    <span className="caption-4 text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-500/30 px-2 py-0.5 rounded-full">
                       {isArabic ? 'طلب مباشر' : 'Direct Order'}
                     </span>
                   )}
                 </div>
 
-                <h4 className="title-3 text-white">{name}</h4>
+                <h4 className="title-3 text-ninja-dark dark:text-white">{name}</h4>
                 {secondaryName && (
-                  <span className="caption-5 text-white/45 block mt-0.5">
+                  <span className="caption-5 text-gray-400 dark:text-white/45 block mt-0.5">
                     {secondaryName}
                   </span>
                 )}
 
                 {hasOptions && isAvailable && (
-                  <p className="caption-4 text-ninja-yellow/90 mt-2">
+                  <p className="caption-4 text-amber-700 dark:text-ninja-yellow/90 mt-2">
                     {isArabic
                       ? `متاح بـ ${optionsList.filter((o) => o.is_available !== false).length} نكهات`
                       : `Available in ${optionsList.filter((o) => o.is_available !== false).length} flavors`}
@@ -226,19 +226,19 @@ export function AddonsShowcase({ addons, isLoggedIn }: AddonsShowcaseProps) {
                 )}
               </div>
 
-              <div className="mt-4 pt-3 border-t border-white/10 flex flex-col gap-3">
+              <div className="mt-4 pt-3 border-t border-gray-200 dark:border-white/10 flex flex-col gap-3">
                 <div className="flex items-center justify-between">
-                  <span className="caption-4 text-white/50">{t.priceLabel}</span>
-                  <span className="title-2 text-white">
+                  <span className="caption-4 text-gray-500 dark:text-white/50">{t.priceLabel}</span>
+                  <span className="title-2 text-ninja-dark dark:text-white">
                     {addon.price}{' '}
-                    <span className="caption-3 text-ninja-yellow">{t.currency}</span>
+                    <span className="caption-3 text-ninja-red dark:text-ninja-yellow">{t.currency}</span>
                   </span>
                 </div>
 
                 {!isAvailable ? (
                   <button
                     disabled
-                    className="button-sm w-full py-2 px-3 rounded-xl bg-[#272727] text-white/40 cursor-not-allowed"
+                    className="button-sm w-full py-2 px-3 rounded-xl bg-gray-100 dark:bg-[#272727] text-gray-400 dark:text-white/40 cursor-not-allowed"
                   >
                     {isArabic ? 'غير متوفر حالياً' : 'Currently Unavailable'}
                   </button>

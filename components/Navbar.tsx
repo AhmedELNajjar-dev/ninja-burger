@@ -12,6 +12,7 @@ import {
   Globe,
 } from '@phosphor-icons/react';
 import { cn } from './ui/cn';
+import { ThemeToggle } from './ui/ThemeToggle';
 import { useCartStore } from '@/store/cartStore';
 import { createClient } from '@/lib/supabase/client';
 import { useTranslation } from '@/lib/useTranslation';
@@ -83,8 +84,8 @@ export function Navbar({ profile }: NavbarProps = {}) {
           className={cn(
             'pointer-events-auto flex items-center justify-between gap-3 sm:gap-6 px-3 sm:px-4 py-2 rounded-2xl border backdrop-blur-xl transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] max-w-full',
             isScrolled
-              ? 'bg-[#181818]/90 border-white/15 shadow-lg'
-              : 'bg-[#181818]/75 border-white/10'
+              ? 'bg-white/90 dark:bg-[#181818]/90 border-gray-200 dark:border-white/15 shadow-lg'
+              : 'bg-white/80 dark:bg-[#181818]/75 border-gray-200/80 dark:border-white/10 shadow-sm dark:shadow-none'
           )}
         >
           {/* Brand */}
@@ -95,8 +96,8 @@ export function Navbar({ profile }: NavbarProps = {}) {
             <span className="text-xl leading-none select-none" aria-hidden="true">
               🥷
             </span>
-            <span className="title-3 font-bold tracking-tight text-white">
-              NINJA <span className="text-ninja-yellow">BURGER</span>
+            <span className="title-3 font-bold tracking-tight text-ninja-dark dark:text-white">
+              NINJA <span className="text-ninja-red dark:text-ninja-yellow">BURGER</span>
             </span>
           </Link>
 
@@ -110,9 +111,9 @@ export function Navbar({ profile }: NavbarProps = {}) {
                 className={cn(
                   'title-4 px-3 py-2 rounded-lg transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] flex items-center gap-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-ninja-yellow',
                   link.active
-                    ? 'bg-[#272727] text-white'
-                    : 'text-white/70 hover:text-white hover:bg-white/5',
-                  link.isAdmin && 'text-ninja-yellow'
+                    ? 'bg-gray-100 dark:bg-[#272727] text-ninja-dark dark:text-white'
+                    : 'text-gray-600 dark:text-white/70 hover:text-ninja-dark dark:hover:text-white hover:bg-gray-100/70 dark:hover:bg-white/5',
+                  link.isAdmin && 'text-ninja-red dark:text-ninja-yellow'
                 )}
               >
                 {link.isAdmin && <ShieldCheck size={16} weight="bold" />}
@@ -123,13 +124,15 @@ export function Navbar({ profile }: NavbarProps = {}) {
 
           {/* Actions */}
           <div className="flex items-center gap-2 shrink-0">
+            <ThemeToggle />
+
             <button
               type="button"
               onClick={toggleLanguage}
-              className="button-xsm flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#272727] hover:bg-[#313131] active:scale-[0.98] text-white border border-white/10 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-ninja-yellow"
+              className="button-xsm flex items-center gap-1.5 px-3 py-2 rounded-lg bg-gray-100 hover:bg-gray-200 dark:bg-[#272727] dark:hover:bg-[#313131] active:scale-[0.98] text-ninja-dark dark:text-white border border-gray-200 dark:border-white/10 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-ninja-yellow"
               title={isArabic ? 'Switch language to English' : 'التحويل إلى اللغة العربية'}
             >
-              <Globe size={16} weight="bold" className="text-ninja-yellow" />
+              <Globe size={16} weight="bold" className="text-ninja-red dark:text-ninja-yellow" />
               <span>{t.langButtonText}</span>
             </button>
 
@@ -138,7 +141,7 @@ export function Navbar({ profile }: NavbarProps = {}) {
               onClick={() => useCartStore.setState({ isCartOpen: true })}
               aria-label={t.cart}
               title={t.cart}
-              className="relative p-2 rounded-lg bg-[#272727] hover:bg-[#313131] active:scale-[0.98] text-white border border-white/10 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-ninja-yellow"
+              className="relative p-2 rounded-lg bg-gray-100 hover:bg-gray-200 dark:bg-[#272727] dark:hover:bg-[#313131] active:scale-[0.98] text-ninja-dark dark:text-white border border-gray-200 dark:border-white/10 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-ninja-yellow"
             >
               <ShoppingCart size={20} weight="bold" />
               {totalItems > 0 && (
@@ -150,8 +153,8 @@ export function Navbar({ profile }: NavbarProps = {}) {
 
             {profile ? (
               <div className="hidden md:flex items-center gap-2">
-                <span className="title-4 bg-[#272727] border border-white/10 px-3 py-2 rounded-lg flex items-center gap-1.5 text-white">
-                  <User size={16} weight="bold" className="text-ninja-yellow" />
+                <span className="title-4 bg-gray-100 dark:bg-[#272727] border border-gray-200 dark:border-white/10 px-3 py-2 rounded-lg flex items-center gap-1.5 text-ninja-dark dark:text-white">
+                  <User size={16} weight="bold" className="text-ninja-red dark:text-ninja-yellow" />
                   <span>{firstName}</span>
                 </span>
                 <button
@@ -159,7 +162,7 @@ export function Navbar({ profile }: NavbarProps = {}) {
                   onClick={handleSignOut}
                   aria-label={t.logout}
                   title={t.logout}
-                  className="p-2 rounded-lg text-white/70 hover:text-white hover:bg-white/10 active:scale-[0.98] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-ninja-yellow"
+                  className="p-2 rounded-lg text-gray-600 dark:text-white/70 hover:text-ninja-dark dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/10 active:scale-[0.98] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-ninja-yellow"
                 >
                   <SignOut size={18} weight="bold" />
                 </button>
@@ -181,25 +184,25 @@ export function Navbar({ profile }: NavbarProps = {}) {
               onClick={() => setMobileMenuOpen((v) => !v)}
               aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={mobileMenuOpen}
-              className="md:hidden relative w-9 h-9 rounded-lg bg-[#272727] hover:bg-[#313131] border border-white/10 flex items-center justify-center cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-ninja-yellow"
+              className="md:hidden relative w-9 h-9 rounded-lg bg-gray-100 hover:bg-gray-200 dark:bg-[#272727] dark:hover:bg-[#313131] border border-gray-200 dark:border-white/10 flex items-center justify-center cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-ninja-yellow"
             >
               <span className="sr-only">{mobileMenuOpen ? 'Close menu' : 'Open menu'}</span>
               <div className="w-4 h-3 relative flex flex-col justify-between">
                 <span
                   className={cn(
-                    'block h-0.5 w-full bg-white rounded-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] origin-center',
+                    'block h-0.5 w-full bg-ninja-dark dark:bg-white rounded-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] origin-center',
                     mobileMenuOpen ? 'translate-y-[5px] rotate-45' : ''
                   )}
                 />
                 <span
                   className={cn(
-                    'block h-0.5 w-full bg-white rounded-full transition-opacity duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]',
+                    'block h-0.5 w-full bg-ninja-dark dark:bg-white rounded-full transition-opacity duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]',
                     mobileMenuOpen ? 'opacity-0' : 'opacity-100'
                   )}
                 />
                 <span
                   className={cn(
-                    'block h-0.5 w-full bg-white rounded-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] origin-center',
+                    'block h-0.5 w-full bg-ninja-dark dark:bg-white rounded-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] origin-center',
                     mobileMenuOpen ? '-translate-y-[5px] -rotate-45' : ''
                   )}
                 />
@@ -217,7 +220,7 @@ export function Navbar({ profile }: NavbarProps = {}) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3, ease: BASE_EASE }}
-            className="fixed inset-0 z-40 md:hidden bg-[#000000]/95 backdrop-blur-2xl pt-24 px-6 pb-8 flex flex-col justify-between"
+            className="fixed inset-0 z-40 md:hidden bg-white/95 dark:bg-[#000000]/95 backdrop-blur-2xl pt-24 px-6 pb-8 flex flex-col justify-between"
           >
             <nav aria-label="Mobile navigation" className="flex flex-col gap-3">
               {navLinks.map((link, idx) => (
@@ -238,11 +241,11 @@ export function Navbar({ profile }: NavbarProps = {}) {
                     className={cn(
                       'heading-5 flex items-center gap-3 px-4 py-3 rounded-xl border transition-colors duration-300',
                       link.active
-                        ? 'bg-[#1F1F1F] border-white/15 text-white'
-                        : 'bg-[#181818] border-white/10 text-white/80 hover:text-white'
+                        ? 'bg-gray-100 dark:bg-[#1F1F1F] border-gray-300 dark:border-white/15 text-ninja-dark dark:text-white'
+                        : 'bg-white dark:bg-[#181818] border-gray-200 dark:border-white/10 text-gray-700 dark:text-white/80 hover:text-ninja-dark dark:hover:text-white'
                     )}
                   >
-                    {link.isAdmin && <ShieldCheck size={20} weight="bold" className="text-ninja-yellow" />}
+                    {link.isAdmin && <ShieldCheck size={20} weight="bold" className="text-ninja-red dark:text-ninja-yellow" />}
                     <span>{link.label}</span>
                   </Link>
                 </motion.div>
@@ -279,7 +282,7 @@ export function Navbar({ profile }: NavbarProps = {}) {
                     <Link
                       href="/register"
                       onClick={() => setMobileMenuOpen(false)}
-                      className="heading-5 flex items-center justify-center px-4 py-3 rounded-xl bg-[#181818] border border-white/15 text-white"
+                      className="heading-5 flex items-center justify-center px-4 py-3 rounded-xl bg-gray-100 dark:bg-[#181818] border border-gray-200 dark:border-white/15 text-ninja-dark dark:text-white"
                     >
                       {t.register}
                     </Link>
@@ -293,16 +296,16 @@ export function Navbar({ profile }: NavbarProps = {}) {
                 initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 24 }}
                 animate={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.24, ease: BASE_EASE }}
-                className="border-t border-white/10 pt-4 flex items-center justify-between"
+                className="border-t border-gray-200 dark:border-white/10 pt-4 flex items-center justify-between"
               >
-                <div className="flex items-center gap-2 text-white">
-                  <User size={20} weight="bold" className="text-ninja-yellow" />
+                <div className="flex items-center gap-2 text-ninja-dark dark:text-white">
+                  <User size={20} weight="bold" className="text-ninja-red dark:text-ninja-yellow" />
                   <span className="title-3">{profile.full_name}</span>
                 </div>
                 <button
                   type="button"
                   onClick={handleSignOut}
-                  className="button-sm flex items-center gap-2 px-3 py-2 rounded-lg bg-[#272727] text-white"
+                  className="button-sm flex items-center gap-2 px-3 py-2 rounded-lg bg-gray-100 dark:bg-[#272727] text-ninja-dark dark:text-white"
                 >
                   <SignOut size={16} weight="bold" />
                   <span>{t.logout}</span>

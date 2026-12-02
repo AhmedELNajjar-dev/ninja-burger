@@ -11,6 +11,15 @@
     --ninja-red: #CC1F1A;
     --ninja-yellow: #F5A623;
     --ninja-dark: #181818;
+    --surface-0: #F8F8F8;
+    --surface-1: #FFFFFF;
+    --surface-2: #FFFFFF;
+    --surface-3: #F3F4F6;
+    --surface-4: #E5E7EB;
+    --surface-5: #D1D5DB;
+  }
+
+  html.dark {
     --surface-0: #000000;
     --surface-1: #131209;
     --surface-2: #181818;
@@ -28,7 +37,7 @@
   }
 
   body {
-    @apply bg-[#000000] text-white antialiased;
+    @apply bg-surface-0 text-ninja-dark dark:text-white antialiased transition-colors duration-200;
     font-family: var(--font-cairo), 'Cairo', 'Tajawal', sans-serif;
   }
 

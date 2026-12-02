@@ -20,12 +20,12 @@ export function MenuGrid({ items, addons, isLoggedIn }: MenuGridProps) {
 
   if (items.length === 0) {
     return (
-      <div className="bg-[#181818] border border-white/10 rounded-2xl py-16 px-4 text-center flex flex-col items-center gap-3">
-        <div className="w-12 h-12 rounded-xl bg-[#272727] border border-white/10 flex items-center justify-center text-2xl">
+      <div className="bg-white dark:bg-[#181818] border border-gray-200 dark:border-white/10 rounded-2xl py-16 px-4 text-center flex flex-col items-center gap-3">
+        <div className="w-12 h-12 rounded-xl bg-gray-100 dark:bg-[#272727] border border-gray-200 dark:border-white/10 flex items-center justify-center text-2xl">
           🥷
         </div>
-        <h3 className="title-2 text-white">{t.noItemsHere}</h3>
-        <p className="body-6 text-white/60 max-w-sm">
+        <h3 className="title-2 text-ninja-dark dark:text-white">{t.noItemsHere}</h3>
+        <p className="body-6 text-gray-500 dark:text-white/60 max-w-sm">
           {isArabic
             ? 'اختر قسماً آخر من الأعلى لتصفح الأصناف المتاحة حالياً.'
             : t.moreItemsSoon}

@@ -19,6 +19,7 @@ import {
   ExternalLink,
 } from 'lucide-react'
 import { useTranslation } from '@/lib/useTranslation'
+import { ThemeToggle } from '@/components/ui/ThemeToggle'
 
 export interface LegalSection {
   id: string
@@ -68,40 +69,43 @@ export function LegalPageClient({
       <div className="flex items-center justify-between gap-4 mb-6">
         <Link
           href="/"
-          className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-gray-500 hover:text-ninja-red transition-colors"
+          className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-gray-500 dark:text-white/60 hover:text-ninja-red dark:hover:text-ninja-yellow transition-colors"
         >
           <ArrowIcon className="w-4 h-4" />
           <span>{isArabic ? 'العودة للرئيسية والقائمة' : 'Back to Home & Menu'}</span>
         </Link>
 
-        <button
-          type="button"
-          onClick={toggleLanguage}
-          className="flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-gray-50 text-gray-700 rounded-full text-xs font-bold border border-gray-200 shadow-sm cursor-pointer transition-all"
-        >
-          <Globe className="w-3.5 h-3.5 text-ninja-red" />
-          <span>{t.langButtonText}</span>
-        </button>
+        <div className="flex items-center gap-2">
+          <ThemeToggle className="rounded-full" />
+          <button
+            type="button"
+            onClick={toggleLanguage}
+            className="flex items-center gap-1.5 px-3 py-1.5 bg-white dark:bg-[#181818] hover:bg-gray-50 dark:hover:bg-[#272727] text-gray-700 dark:text-white rounded-full text-xs font-bold border border-gray-200 dark:border-white/10 shadow-sm cursor-pointer transition-all"
+          >
+            <Globe className="w-3.5 h-3.5 text-ninja-red dark:text-ninja-yellow" />
+            <span>{t.langButtonText}</span>
+          </button>
+        </div>
       </div>
 
       {/* Hero Header Card */}
       <motion.div
         initial={{ opacity: 0, y: 15 }}
         animate={{ opacity: 1, y: 0 }}
-        className="bg-white rounded-3xl p-6 sm:p-10 shadow-card border border-gray-150 mb-8"
+        className="bg-white dark:bg-[#181818] rounded-3xl p-6 sm:p-10 shadow-card dark:shadow-none border border-gray-150 dark:border-white/10 mb-8"
       >
         <div className="flex flex-wrap items-center gap-2 mb-3">
-          <span className="inline-flex items-center gap-1 px-3 py-1 bg-ninja-red/10 text-ninja-red text-xs font-black rounded-full">
+          <span className="inline-flex items-center gap-1 px-3 py-1 bg-ninja-red/10 dark:bg-ninja-red/20 text-ninja-red dark:text-ninja-yellow text-xs font-black rounded-full">
             <ShieldCheck className="w-3.5 h-3.5" />
             {isArabic ? badgeAr : badgeEn}
           </span>
-          <span className="text-xs text-gray-400 font-semibold flex items-center gap-1">
+          <span className="text-xs text-gray-400 dark:text-white/50 font-semibold flex items-center gap-1">
             <Clock className="w-3.5 h-3.5" />
             {isArabic ? lastUpdatedAr : lastUpdatedEn}
           </span>
         </div>
 
-        <h1 className="text-2xl sm:text-4xl font-black text-ninja-dark leading-tight mb-3">
+        <h1 className="text-2xl sm:text-4xl font-black text-ninja-dark dark:text-white leading-tight mb-3">
           {isArabic ? titleAr : titleEn}
         </h1>
         <p className="text-sm sm:text-base text-gray-600 leading-relaxed max-w-3xl">

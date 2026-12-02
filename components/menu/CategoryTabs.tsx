@@ -29,7 +29,7 @@ export function CategoryTabs({ categories, activeId, onSelect }: CategoryTabsPro
                 'button-sm relative px-4 py-2 rounded-xl whitespace-nowrap border transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-ninja-yellow',
                 isActive
                   ? 'border-ninja-red text-white bg-ninja-red'
-                  : 'border-white/10 bg-[#181818] text-white/75 hover:border-white/25 hover:text-white'
+                  : 'border-gray-200 dark:border-white/10 bg-white dark:bg-[#181818] text-gray-700 dark:text-white/75 hover:border-gray-300 dark:hover:border-white/25 hover:text-ninja-dark dark:hover:text-white'
               )}
             >
               {label}

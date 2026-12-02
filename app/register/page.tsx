@@ -9,6 +9,7 @@ import { z } from 'zod'
 import { motion } from 'framer-motion'
 import { Eye, EyeOff, AlertCircle, CheckCircle2, Globe } from 'lucide-react'
 import { useTranslation } from '@/lib/useTranslation'
+import { ThemeToggle } from '@/components/ui/ThemeToggle'
 
 const egyptianPhone = /^(\+?2)?0(10|11|12|15)[0-9]{8}$/
 
@@ -134,7 +135,7 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="min-h-screen bg-ninja-gray flex flex-col">
+    <div className="min-h-screen bg-ninja-gray dark:bg-surface-0 text-ninja-dark dark:text-white flex flex-col transition-colors duration-200">
       <div className="bg-ninja-red h-1.5 w-full" />
 
       <div className="flex-1 flex items-center justify-center px-4 py-12">
@@ -144,14 +145,15 @@ export default function RegisterPage() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
         >
-          {/* Language Toggle */}
-          <div className="flex justify-end mb-3">
+          {/* Language & Theme Toggles */}
+          <div className="flex justify-end items-center gap-2 mb-3">
+            <ThemeToggle className="rounded-full" />
             <button
               type="button"
               onClick={toggleLanguage}
-              className="flex items-center gap-1.5 px-3 py-1 bg-white hover:bg-gray-50 text-gray-700 rounded-full text-xs font-bold border border-gray-200 shadow-sm cursor-pointer transition-all"
+              className="flex items-center gap-1.5 px-3 py-1 bg-white dark:bg-[#181818] hover:bg-gray-50 dark:hover:bg-[#272727] text-gray-700 dark:text-white rounded-full text-xs font-bold border border-gray-200 dark:border-white/10 shadow-sm cursor-pointer transition-all"
             >
-              <Globe size={14} className="text-ninja-red" />
+              <Globe size={14} className="text-ninja-red dark:text-ninja-yellow" />
               <span>{t.langButtonText}</span>
             </button>
           </div>
@@ -167,11 +169,11 @@ export default function RegisterPage() {
                 </div>
               </div>
             </Link>
-            <h1 className="text-2xl font-extrabold text-ninja-dark mt-5">{t.registerTitle}</h1>
-            <p className="text-gray-500 mt-1">{t.registerSubtitle}</p>
+            <h1 className="text-2xl font-extrabold text-ninja-dark dark:text-white mt-5">{t.registerTitle}</h1>
+            <p className="text-gray-500 dark:text-white/60 mt-1">{t.registerSubtitle}</p>
           </div>
 
-          <div className="bg-white rounded-3xl shadow-card p-8">
+          <div className="bg-white dark:bg-[#181818] border border-transparent dark:border-white/10 rounded-3xl shadow-card dark:shadow-none p-8">
             {/* Success state */}
             {success && (
               <motion.div
@@ -180,8 +182,8 @@ export default function RegisterPage() {
                 animate={{ opacity: 1, scale: 1 }}
               >
                 <CheckCircle2 className="text-green-500 mb-3" size={56} />
-                <h2 className="text-xl font-bold text-ninja-dark">{t.accountCreatedSuccess}</h2>
-                <p className="text-gray-500 mt-2">{t.redirectingToLogin}</p>
+                <h2 className="text-xl font-bold text-ninja-dark dark:text-white">{t.accountCreatedSuccess}</h2>
+                <p className="text-gray-500 dark:text-white/60 mt-2">{t.redirectingToLogin}</p>
               </motion.div>
             )}
 

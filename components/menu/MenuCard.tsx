@@ -90,14 +90,14 @@ export function MenuCard({ item, addons, isLoggedIn }: MenuCardProps) {
   return (
     <article
       className={cn(
-        'bg-[#181818] rounded-2xl border border-white/10 p-2 flex flex-col h-full transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]',
+        'bg-white dark:bg-[#181818] rounded-2xl border border-gray-200 dark:border-white/10 shadow-card dark:shadow-none p-2 flex flex-col h-full transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]',
         !item.is_available
           ? 'opacity-60 select-none'
-          : 'hover:border-white/25'
+          : 'hover:border-gray-300 dark:hover:border-white/25'
       )}
     >
       {/* Image Container (B3 nested radius: 16px outer - 8px padding = 8px inner rounded-lg) */}
-      <div className="h-48 bg-[#1F1F1F] rounded-lg relative flex items-center justify-center overflow-hidden">
+      <div className="h-48 bg-gray-100 dark:bg-[#1F1F1F] rounded-lg relative flex items-center justify-center overflow-hidden">
         {item.image_url ? (
           <img
             src={item.image_url}
@@ -110,13 +110,13 @@ export function MenuCard({ item, addons, isLoggedIn }: MenuCardProps) {
             <span className="text-6xl select-none" role="img" aria-label="Burger">
               🍔
             </span>
-            <div className="mt-2 caption-4 text-white/50 uppercase tracking-wider">
+            <div className="mt-2 caption-4 text-gray-500 dark:text-white/50 uppercase tracking-wider">
               Ninja Recipe
             </div>
           </div>
         )}
 
-        <div className="caption-3 absolute top-3 end-3 bg-[#181818]/90 text-ninja-yellow border border-white/10 px-3 py-1 rounded-full">
+        <div className="caption-3 absolute top-3 end-3 bg-white/95 dark:bg-[#181818]/90 text-ninja-red dark:text-ninja-yellow border border-gray-200 dark:border-white/10 shadow-sm dark:shadow-none px-3 py-1 rounded-full">
           {t.freshDaily}
         </div>
       </div>
@@ -125,24 +125,24 @@ export function MenuCard({ item, addons, isLoggedIn }: MenuCardProps) {
       <div className="p-4 flex flex-col flex-1 justify-between gap-4">
         <div>
           <div className="flex items-start justify-between gap-2">
-            <h3 className="heading-6 text-white">
+            <h3 className="heading-6 text-ninja-dark dark:text-white">
               {isArabic ? item.name_ar : (item.name_en || item.name_ar)}
             </h3>
-            <span className="caption-4 text-white/45 shrink-0 pt-1">
+            <span className="caption-4 text-gray-400 dark:text-white/45 shrink-0 pt-1">
               {isArabic ? item.name_en : item.name_ar}
             </span>
           </div>
 
           {localizedDesc && (
-            <p className="body-6 text-white/65 mt-2 line-clamp-2">{localizedDesc}</p>
+            <p className="body-6 text-gray-600 dark:text-white/65 mt-2 line-clamp-2">{localizedDesc}</p>
           )}
         </div>
 
         {/* Sizes Selector */}
         {sizes.length > 1 && (
           <div className="space-y-2">
-            <span className="caption-4 text-white/50 block">{t.sizeLabel}</span>
-            <div className="grid grid-cols-3 gap-1.5 bg-[#1F1F1F] p-1 rounded-xl border border-white/10">
+            <span className="caption-4 text-gray-500 dark:text-white/50 block">{t.sizeLabel}</span>
+            <div className="grid grid-cols-3 gap-1.5 bg-gray-100 dark:bg-[#1F1F1F] p-1 rounded-xl border border-gray-200 dark:border-white/10">
               {sizes.map(({ size, price }) => {
                 const isSelected = effectiveSize === size;
                 return (
@@ -154,7 +154,7 @@ export function MenuCard({ item, addons, isLoggedIn }: MenuCardProps) {
                       'py-1.5 px-2 rounded-lg transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] flex flex-col items-center justify-center gap-0.5 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-ninja-yellow',
                       isSelected
                         ? 'bg-ninja-red text-white'
-                        : 'text-white/65 hover:text-white hover:bg-white/5'
+                        : 'text-gray-600 dark:text-white/65 hover:text-ninja-dark dark:hover:text-white hover:bg-white/70 dark:hover:bg-white/5'
                     )}
                   >
                     <span className="caption-3">
@@ -166,7 +166,7 @@ export function MenuCard({ item, addons, isLoggedIn }: MenuCardProps) {
                             ? 'Double'
                             : 'Triple'}
                     </span>
-                    <span className={cn('caption-5', isSelected ? 'text-white/90' : 'text-white/45')}>
+                    <span className={cn('caption-5', isSelected ? 'text-white/90' : 'text-gray-500 dark:text-white/45')}>
                       {price} {t.currency}
                     </span>
                   </button>
@@ -178,12 +178,12 @@ export function MenuCard({ item, addons, isLoggedIn }: MenuCardProps) {
 
         {/* Collapsible Add-ons section */}
         {toppings.length > 0 && (
-          <div className="border border-white/10 rounded-xl overflow-hidden bg-[#1F1F1F]">
+          <div className="border border-gray-200 dark:border-white/10 rounded-xl overflow-hidden bg-gray-50 dark:bg-[#1F1F1F]">
             <button
               type="button"
               onClick={() => setShowAddons((prev) => !prev)}
               aria-expanded={showAddons}
-              className="w-full px-3 py-2 flex items-center justify-between caption-3 text-white/85 hover:text-white transition-colors duration-300 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-ninja-yellow"
+              className="w-full px-3 py-2 flex items-center justify-between caption-3 text-ninja-dark dark:text-white/85 hover:text-ninja-red dark:hover:text-white transition-colors duration-300 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-ninja-yellow"
             >
               <div className="flex items-center gap-2">
                 <Sparkle size={14} weight="fill" className="text-ninja-yellow" />
@@ -194,7 +194,7 @@ export function MenuCard({ item, addons, isLoggedIn }: MenuCardProps) {
                   </span>
                 )}
               </div>
-              <div className="flex items-center gap-1 text-white/50">
+              <div className="flex items-center gap-1 text-gray-500 dark:text-white/50">
                 <span className="caption-5">
                   {showAddons ? t.close : `(${toppings.length})`}
                 </span>
@@ -203,7 +203,7 @@ export function MenuCard({ item, addons, isLoggedIn }: MenuCardProps) {
             </button>
 
             {showAddons && (
-              <div className="px-3 pb-3 pt-2 border-t border-white/10 max-h-48 overflow-y-auto scrollbar-ninja space-y-1.5">
+              <div className="px-3 pb-3 pt-2 border-t border-gray-200 dark:border-white/10 max-h-48 overflow-y-auto scrollbar-ninja space-y-1.5">
                 {toppings.map((addon) => {
                   const isChecked = selectedAddons.has(addon.id);
                   const isAvailable = addon.is_available !== false;
@@ -221,10 +221,10 @@ export function MenuCard({ item, addons, isLoggedIn }: MenuCardProps) {
                           ? 'opacity-45 cursor-not-allowed'
                           : 'cursor-pointer',
                         isChecked
-                          ? 'bg-ninja-red/20 text-white border border-ninja-red/40'
+                          ? 'bg-ninja-red/10 dark:bg-ninja-red/20 text-ninja-dark dark:text-white border border-ninja-red/30 dark:border-ninja-red/40'
                           : isAvailable
-                            ? 'hover:bg-white/5 text-white/80'
-                            : 'text-white/40'
+                            ? 'hover:bg-gray-100 dark:hover:bg-white/5 text-gray-700 dark:text-white/80'
+                            : 'text-gray-400 dark:text-white/40'
                       )}
                     >
                       <div className="flex items-center gap-2">
@@ -232,17 +232,17 @@ export function MenuCard({ item, addons, isLoggedIn }: MenuCardProps) {
                           className={cn(
                             'w-4 h-4 rounded border flex items-center justify-center transition-colors',
                             !isAvailable
-                              ? 'border-white/20 bg-white/5'
+                              ? 'border-gray-300 dark:border-white/20 bg-gray-100 dark:bg-white/5'
                               : isChecked
                                 ? 'bg-ninja-red border-ninja-red text-white'
-                                : 'border-white/30'
+                                : 'border-gray-300 dark:border-white/30'
                           )}
                         >
                           {isChecked && <Check size={12} weight="bold" />}
                         </div>
                         <span>{isArabic ? addon.name_ar : (addon.name_en || addon.name_ar)}</span>
                       </div>
-                      <span className="text-white/60">+{addon.price} {t.currency}</span>
+                      <span className="text-gray-500 dark:text-white/60">+{addon.price} {t.currency}</span>
                     </label>
                   );
                 })}
@@ -252,12 +252,12 @@ export function MenuCard({ item, addons, isLoggedIn }: MenuCardProps) {
         )}
 
         {/* Bottom Price + Add to Cart */}
-        <div className="pt-3 border-t border-white/10 flex items-center justify-between gap-3">
+        <div className="pt-3 border-t border-gray-200 dark:border-white/10 flex items-center justify-between gap-3">
           <div>
-            <span className="caption-5 text-white/50 block">{t.priceLabel}</span>
-            <span className="heading-5 text-white">
+            <span className="caption-5 text-gray-500 dark:text-white/50 block">{t.priceLabel}</span>
+            <span className="heading-5 text-ninja-dark dark:text-white">
               {totalPrice}{' '}
-              <span className="caption-1 text-ninja-yellow">{t.currency}</span>
+              <span className="caption-1 text-ninja-red dark:text-ninja-yellow">{t.currency}</span>
             </span>
           </div>
 
@@ -297,15 +297,15 @@ export function MenuCard({ item, addons, isLoggedIn }: MenuCardProps) {
               animate={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, scale: 1 }}
               exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96 }}
               transition={{ duration: 0.3, ease: BASE_EASE }}
-              className="bg-[#181818] border border-white/15 rounded-2xl p-6 max-w-sm w-full text-center space-y-4"
+              className="bg-white dark:bg-[#181818] border border-gray-200 dark:border-white/15 rounded-2xl p-6 max-w-sm w-full text-center space-y-4 shadow-xl"
             >
-              <div className="w-12 h-12 bg-[#272727] border border-white/10 text-ninja-yellow rounded-xl flex items-center justify-center mx-auto">
+              <div className="w-12 h-12 bg-gray-100 dark:bg-[#272727] border border-gray-200 dark:border-white/10 text-ninja-red dark:text-ninja-yellow rounded-xl flex items-center justify-center mx-auto">
                 <Lock size={24} weight="bold" />
               </div>
-              <h3 className="heading-6 text-white">
+              <h3 className="heading-6 text-ninja-dark dark:text-white">
                 {isArabic ? 'تسجيل الدخول مطلوب' : 'Sign in required'}
               </h3>
-              <p className="body-6 text-white/65">
+              <p className="body-6 text-gray-600 dark:text-white/65">
                 {isArabic
                   ? `لإضافة ${item.name_ar} إلى سلتك وحفظ طلباتك في حسابك، يرجى تسجيل الدخول أولاً.`
                   : `Sign in to add ${item.name_en || item.name_ar} to your cart and save your orders.`}

@@ -27,7 +27,7 @@ export default async function OrdersPage() {
   ])
 
   return (
-    <div className="min-h-screen bg-ninja-gray">
+    <div className="min-h-screen bg-ninja-gray dark:bg-surface-0 text-ninja-dark dark:text-white transition-colors duration-200">
       <Navbar profile={profile as Profile | null} />
       <OrdersClient
         initialOrders={(orders ?? []) as Order[]}

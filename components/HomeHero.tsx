@@ -13,7 +13,7 @@ export default function HomeHero() {
   return (
     <section
       aria-label={isArabic ? 'القسم الرئيسي' : 'Hero'}
-      className="relative bg-[#000000] pt-28 pb-16 sm:pt-32 sm:pb-20 overflow-hidden"
+      className="relative bg-surface-0 pt-28 pb-16 sm:pt-32 sm:pb-20 overflow-hidden transition-colors duration-200"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
@@ -25,8 +25,8 @@ export default function HomeHero() {
             transition={{ duration: 0.6, ease: BASE_EASE }}
           >
             {/* Proof / Context Pill */}
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#181818] border border-white/10 text-white/80 caption-4">
-              <Flame size={16} weight="fill" className="text-ninja-yellow shrink-0" />
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white dark:bg-[#181818] border border-gray-200 dark:border-white/10 text-gray-700 dark:text-white/80 shadow-sm dark:shadow-none caption-4">
+              <Flame size={16} weight="fill" className="text-ninja-red dark:text-ninja-yellow shrink-0" />
               <span>
                 {isArabic
                   ? 'شارع 9، المعادي · تجهيز خلال 15 إلى 25 دقيقة'
@@ -38,8 +38,8 @@ export default function HomeHero() {
             <h1
               className={`heading-1 max-w-[680px] bg-clip-text text-transparent ${
                 isArabic
-                  ? 'bg-gradient-to-l from-[#FFFFFF] to-[#9B9B9B]'
-                  : 'bg-gradient-to-r from-[#FFFFFF] to-[#9B9B9B]'
+                  ? 'bg-gradient-to-l from-ninja-dark to-gray-600 dark:from-[#FFFFFF] dark:to-[#9B9B9B]'
+                  : 'bg-gradient-to-r from-ninja-dark to-gray-600 dark:from-[#FFFFFF] dark:to-[#9B9B9B]'
               }`}
             >
               {isArabic ? (
@@ -58,7 +58,7 @@ export default function HomeHero() {
             </h1>
 
             {/* Subheadline: max-w-[680px], no hyphens */}
-            <p className="body-3 max-w-[680px] text-white/75 text-base sm:text-lg">
+            <p className="body-3 max-w-[680px] text-gray-600 dark:text-white/75 text-base sm:text-lg">
               {isArabic
                 ? 'سندوتشات بيف سماش وتشيكن مقرمشة تتحضر عند الطلب بمكونات طازجة يومياً، مع تتبع مباشر وتثبيت موقعك بدقة.'
                 : 'Hand pressed beef smash and crispy chicken crafted to order with daily fresh ingredients, live order updates, and pin accurate Maadi delivery.'}
@@ -68,14 +68,14 @@ export default function HomeHero() {
             <div className="flex flex-wrap items-center gap-4 pt-2">
               <a
                 href="#menu"
-                className="button-md inline-flex items-center gap-2 bg-ninja-red hover:bg-ninja-red-dark active:scale-[0.98] text-white px-4 py-3 rounded-xl transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] focus:outline-none focus-visible:ring-2 focus-visible:ring-ninja-yellow focus-visible:ring-offset-2 focus-visible:ring-offset-[#000000]"
+                className="button-md inline-flex items-center gap-2 bg-ninja-red hover:bg-ninja-red-dark active:scale-[0.98] text-white px-4 py-3 rounded-xl transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] focus:outline-none focus-visible:ring-2 focus-visible:ring-ninja-yellow focus-visible:ring-offset-2 focus-visible:ring-offset-surface-0"
               >
                 <span>{t.orderNow}</span>
                 <ArrowDown size={18} weight="bold" />
               </a>
 
-              <div className="flex items-center gap-2 caption-2 text-white/60">
-                <MapPin size={16} weight="bold" className="text-ninja-yellow shrink-0" />
+              <div className="flex items-center gap-2 caption-2 text-gray-500 dark:text-white/60">
+                <MapPin size={16} weight="bold" className="text-ninja-red dark:text-ninja-yellow shrink-0" />
                 <span>
                   {isArabic
                     ? '156 شارع 9، ميدان دمشق'
@@ -85,16 +85,16 @@ export default function HomeHero() {
             </div>
 
             {/* Proof bar (no invented stats; placeholder for verified rating) */}
-            <div className="flex flex-wrap items-center gap-6 pt-4 border-t border-white/10 w-full max-w-[680px]">
-              <div className="flex items-center gap-2 caption-2 text-white/70">
-                <Clock size={16} weight="bold" className="text-ninja-yellow shrink-0" />
+            <div className="flex flex-wrap items-center gap-6 pt-4 border-t border-gray-200 dark:border-white/10 w-full max-w-[680px]">
+              <div className="flex items-center gap-2 caption-2 text-gray-600 dark:text-white/70">
+                <Clock size={16} weight="bold" className="text-ninja-red dark:text-ninja-yellow shrink-0" />
                 <span>
                   {isArabic
                     ? 'يومياً 12:00 ظهراً حتى 2:00 صباحاً'
                     : 'Daily 12:00 PM to 2:00 AM'}
                 </span>
               </div>
-              <div className="caption-2 text-white/70">
+              <div className="caption-2 text-gray-600 dark:text-white/70">
                 {isArabic
                   ? 'تقييم العملاء: {{customerRating}}'
                   : 'Customer rating: {{customerRating}}'}
@@ -109,42 +109,42 @@ export default function HomeHero() {
             animate={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.12, ease: BASE_EASE }}
           >
-            <div className="bg-[#181818] border border-white/10 rounded-2xl p-2">
-              <div className="bg-[#1F1F1F] rounded-lg p-6 sm:p-8 flex flex-col items-center text-center gap-6">
-                <div className="w-28 h-28 sm:w-36 sm:h-36 rounded-2xl bg-[#272727] border border-white/10 flex items-center justify-center select-none">
+            <div className="bg-white dark:bg-[#181818] border border-gray-200 dark:border-white/10 shadow-card dark:shadow-none rounded-2xl p-2">
+              <div className="bg-gray-50 dark:bg-[#1F1F1F] rounded-lg p-6 sm:p-8 flex flex-col items-center text-center gap-6">
+                <div className="w-28 h-28 sm:w-36 sm:h-36 rounded-2xl bg-white dark:bg-[#272727] border border-gray-200 dark:border-white/10 shadow-sm dark:shadow-none flex items-center justify-center select-none">
                   <span className="text-6xl sm:text-7xl" role="img" aria-label="Ninja Burger">
                     🍔
                   </span>
                 </div>
 
                 <div className="space-y-2 max-w-xs">
-                  <div className="caption-3 uppercase tracking-wider text-ninja-yellow">
+                  <div className="caption-3 uppercase tracking-wider text-ninja-red dark:text-ninja-yellow">
                     {t.freshDaily}
                   </div>
-                  <h2 className="heading-5 text-white">
+                  <h2 className="heading-5 text-ninja-dark dark:text-white">
                     {isArabic ? 'نينجا سماش الأصلي' : 'Signature Ninja Smash'}
                   </h2>
-                  <p className="body-6 text-white/65">
+                  <p className="body-6 text-gray-600 dark:text-white/65">
                     {isArabic
                       ? 'لحم بقري صافي مشوي على الصاج مع جبن شيدر ذائب وصوص نينجا الخاص.'
                       : 'Pure smashed beef seared on flat iron with melted cheddar and house Ninja sauce.'}
                   </p>
                 </div>
 
-                <div className="w-full grid grid-cols-2 gap-2 pt-2 border-t border-white/10">
-                  <div className="bg-[#181818] rounded-lg p-3 text-center">
-                    <div className="caption-5 text-white/50">
+                <div className="w-full grid grid-cols-2 gap-2 pt-2 border-t border-gray-200 dark:border-white/10">
+                  <div className="bg-white dark:bg-[#181818] border border-gray-100 dark:border-transparent rounded-lg p-3 text-center">
+                    <div className="caption-5 text-gray-500 dark:text-white/50">
                       {isArabic ? 'الاستلام من الفرع' : 'Branch pickup'}
                     </div>
-                    <div className="title-4 text-white mt-1">
+                    <div className="title-4 text-ninja-dark dark:text-white mt-1">
                       {isArabic ? 'مجاناً' : 'Free'}
                     </div>
                   </div>
-                  <div className="bg-[#181818] rounded-lg p-3 text-center">
-                    <div className="caption-5 text-white/50">
+                  <div className="bg-white dark:bg-[#181818] border border-gray-100 dark:border-transparent rounded-lg p-3 text-center">
+                    <div className="caption-5 text-gray-500 dark:text-white/50">
                       {isArabic ? 'الدفع' : 'Payment'}
                     </div>
-                    <div className="title-4 text-white mt-1">
+                    <div className="title-4 text-ninja-dark dark:text-white mt-1">
                       {isArabic ? 'عند الاستلام' : 'Cash on delivery'}
                     </div>
                   </div>

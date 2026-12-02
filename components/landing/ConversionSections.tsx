@@ -124,7 +124,7 @@ export function ConversionSections() {
       ]
 
   return (
-    <div className="bg-[#000000]">
+    <div className="bg-surface-0 transition-colors duration-200">
       {/* Social Proof & Risk Reversal */}
       <section
         aria-label={isArabic ? 'الضمانات وآراء العملاء' : 'Guarantees and Reviews'}
@@ -143,13 +143,13 @@ export function ConversionSections() {
             return (
               <div
                 key={item.title}
-                className="bg-[#181818] border border-white/10 rounded-2xl p-6 flex flex-col gap-3"
+                className="bg-white dark:bg-[#181818] border border-gray-200 dark:border-white/10 shadow-card dark:shadow-none rounded-2xl p-6 flex flex-col gap-3"
               >
-                <div className="w-10 h-10 rounded-lg bg-[#272727] border border-white/10 flex items-center justify-center text-ninja-yellow">
+                <div className="w-10 h-10 rounded-lg bg-gray-50 dark:bg-[#272727] border border-gray-200 dark:border-white/10 flex items-center justify-center text-ninja-red dark:text-ninja-yellow">
                   <Icon size={20} weight="bold" />
                 </div>
-                <h3 className="title-2 text-white">{item.title}</h3>
-                <p className="body-6 text-white/65">{item.desc}</p>
+                <h3 className="title-2 text-ninja-dark dark:text-white">{item.title}</h3>
+                <p className="body-6 text-gray-600 dark:text-white/65">{item.desc}</p>
               </div>
             )
           })}
@@ -164,10 +164,10 @@ export function ConversionSections() {
           className="space-y-6"
         >
           <div className="max-w-[680px] space-y-2">
-            <span className="caption-3 uppercase tracking-wider text-ninja-yellow block">
+            <span className="caption-3 uppercase tracking-wider text-ninja-red dark:text-ninja-yellow block">
               {isArabic ? 'آراء العملاء' : 'Customer proof'}
             </span>
-            <h2 className="heading-3 text-white">
+            <h2 className="heading-3 text-ninja-dark dark:text-white">
               {isArabic ? 'تجربة طلب يعتمد عليها أهل المعادي' : 'Trusted by Maadi burger regulars'}
             </h2>
           </div>
@@ -176,16 +176,16 @@ export function ConversionSections() {
             {testimonials.map((item, i) => (
               <article
                 key={i}
-                className="bg-[#181818] border border-white/10 rounded-2xl p-2"
+                className="bg-white dark:bg-[#181818] border border-gray-200 dark:border-white/10 shadow-card dark:shadow-none rounded-2xl p-2"
               >
-                <div className="bg-[#1F1F1F] rounded-lg p-6 flex flex-col justify-between gap-6 h-full">
+                <div className="bg-gray-50 dark:bg-[#1F1F1F] rounded-lg p-6 flex flex-col justify-between gap-6 h-full">
                   <div className="space-y-3">
-                    <Quotes size={24} weight="fill" className="text-ninja-yellow/80" />
-                    <p className="body-2 text-white/90">{item.quote}</p>
+                    <Quotes size={24} weight="fill" className="text-ninja-red/80 dark:text-ninja-yellow/80" />
+                    <p className="body-2 text-ninja-dark dark:text-white/90">{item.quote}</p>
                   </div>
-                  <div className="border-t border-white/10 pt-4 flex items-center justify-between">
-                    <span className="title-4 text-white">{item.author}</span>
-                    <span className="caption-4 text-white/50">{item.area}</span>
+                  <div className="border-t border-gray-200 dark:border-white/10 pt-4 flex items-center justify-between">
+                    <span className="title-4 text-ninja-dark dark:text-white">{item.author}</span>
+                    <span className="caption-4 text-gray-500 dark:text-white/50">{item.area}</span>
                   </div>
                 </div>
               </article>
@@ -197,14 +197,14 @@ export function ConversionSections() {
       {/* FAQ Section (A2 + A7 AEO) */}
       <section
         aria-label={isArabic ? 'الأسئلة الشائعة' : 'Frequently Asked Questions'}
-        className="py-16 sm:py-20 border-t border-white/10 bg-[#181818]/40"
+        className="py-16 sm:py-20 border-t border-gray-200 dark:border-white/10 bg-gray-100/70 dark:bg-[#181818]/40"
       >
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           <div className="max-w-[680px] space-y-2">
-            <span className="caption-3 uppercase tracking-wider text-ninja-yellow block">
+            <span className="caption-3 uppercase tracking-wider text-ninja-red dark:text-ninja-yellow block">
               {isArabic ? 'الأسئلة الشائعة' : 'FAQ'}
             </span>
-            <h2 className="heading-3 text-white">
+            <h2 className="heading-3 text-ninja-dark dark:text-white">
               {isArabic ? 'كل ما تحتاج معرفته قبل الطلب' : 'Common questions before you order'}
             </h2>
           </div>
@@ -215,27 +215,27 @@ export function ConversionSections() {
               return (
                 <div
                   key={idx}
-                  className="bg-[#181818] border border-white/10 rounded-2xl overflow-hidden"
+                  className="bg-white dark:bg-[#181818] border border-gray-200 dark:border-white/10 rounded-2xl overflow-hidden shadow-sm dark:shadow-none"
                 >
                   <button
                     type="button"
                     aria-expanded={isOpen}
                     onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
-                    className="w-full px-6 py-4 flex items-center justify-between gap-4 text-start cursor-pointer hover:bg-[#1F1F1F] transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] focus:outline-none focus-visible:ring-2 focus-visible:ring-ninja-yellow"
+                    className="w-full px-6 py-4 flex items-center justify-between gap-4 text-start cursor-pointer hover:bg-gray-50 dark:hover:bg-[#1F1F1F] transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] focus:outline-none focus-visible:ring-2 focus-visible:ring-ninja-yellow"
                   >
-                    <span className="title-3 text-white">{faq.q}</span>
+                    <span className="title-3 text-ninja-dark dark:text-white">{faq.q}</span>
                     <CaretDown
                       size={18}
                       weight="bold"
                       className={cn(
-                        'text-white/60 shrink-0 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]',
-                        isOpen && 'rotate-180 text-ninja-yellow'
+                        'text-gray-500 dark:text-white/60 shrink-0 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]',
+                        isOpen && 'rotate-180 text-ninja-red dark:text-ninja-yellow'
                       )}
                     />
                   </button>
                   {isOpen && (
-                    <div className="px-6 pb-4 pt-1 border-t border-white/10">
-                      <p className="body-6 text-white/70">{faq.a}</p>
+                    <div className="px-6 pb-4 pt-1 border-t border-gray-200 dark:border-white/10">
+                      <p className="body-6 text-gray-600 dark:text-white/70">{faq.a}</p>
                     </div>
                   )}
                 </div>
@@ -248,16 +248,16 @@ export function ConversionSections() {
       {/* Final CTA (A2: identical to top primary CTA) */}
       <section
         aria-label={isArabic ? 'ابدأ طلبك' : 'Final call to action'}
-        className="py-16 sm:py-24 border-t border-white/10 bg-[#000000]"
+        className="py-16 sm:py-24 border-t border-gray-200 dark:border-white/10 bg-surface-0"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-start gap-6">
           <div className="max-w-[680px] space-y-3">
-            <h2 className="heading-2 text-white">
+            <h2 className="heading-2 text-ninja-dark dark:text-white">
               {isArabic
                 ? 'جاهز لأقوى سماش برجر في المعادي؟'
                 : 'Ready for fresh smash burgers in Maadi?'}
             </h2>
-            <p className="body-3 text-white/70">
+            <p className="body-3 text-gray-600 dark:text-white/70">
               {isArabic
                 ? 'تصفح القائمة الآن، خصص ساندوتشك، واستلم طلبك ساخناً في دقائق.'
                 : 'Browse the live menu, customize your burger, and get it hot to your door.'}
@@ -265,7 +265,7 @@ export function ConversionSections() {
           </div>
           <a
             href="#menu"
-            className="button-md inline-flex items-center gap-2 bg-ninja-red hover:bg-ninja-red-dark active:scale-[0.98] text-white px-4 py-3 rounded-xl transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] focus:outline-none focus-visible:ring-2 focus-visible:ring-ninja-yellow focus-visible:ring-offset-2 focus-visible:ring-offset-[#000000]"
+            className="button-md inline-flex items-center gap-2 bg-ninja-red hover:bg-ninja-red-dark active:scale-[0.98] text-white px-4 py-3 rounded-xl transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] focus:outline-none focus-visible:ring-2 focus-visible:ring-ninja-yellow focus-visible:ring-offset-2 focus-visible:ring-offset-surface-0"
           >
             <span>{t.orderNow}</span>
             <ArrowUp size={18} weight="bold" />

@@ -11,6 +11,7 @@ import { Eye, EyeOff, Phone, Mail, AlertCircle, Globe } from 'lucide-react'
 import { createClient } from '@/lib/supabase/client'
 import { useCartStore } from '@/store/cartStore'
 import { useTranslation } from '@/lib/useTranslation'
+import { ThemeToggle } from '@/components/ui/ThemeToggle'
 
 const loginSchema = z.object({
   identifier: z.string().min(3, 'أدخل البريد الإلكتروني أو رقم الهاتف'),
@@ -77,7 +78,7 @@ function LoginFormContent() {
   }
 
   return (
-    <div className="min-h-screen bg-ninja-gray flex flex-col">
+    <div className="min-h-screen bg-ninja-gray dark:bg-surface-0 text-ninja-dark dark:text-white flex flex-col transition-colors duration-200">
       {/* Top bar */}
       <div className="bg-ninja-red h-1.5 w-full" />
 
@@ -88,14 +89,15 @@ function LoginFormContent() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
         >
-          {/* Language Toggle */}
-          <div className="flex justify-end mb-3">
+          {/* Language & Theme Toggles */}
+          <div className="flex justify-end items-center gap-2 mb-3">
+            <ThemeToggle className="rounded-full" />
             <button
               type="button"
               onClick={toggleLanguage}
-              className="flex items-center gap-1.5 px-3 py-1 bg-white hover:bg-gray-50 text-gray-700 rounded-full text-xs font-bold border border-gray-200 shadow-sm cursor-pointer transition-all"
+              className="flex items-center gap-1.5 px-3 py-1 bg-white dark:bg-[#181818] hover:bg-gray-50 dark:hover:bg-[#272727] text-gray-700 dark:text-white rounded-full text-xs font-bold border border-gray-200 dark:border-white/10 shadow-sm cursor-pointer transition-all"
             >
-              <Globe size={14} className="text-ninja-red" />
+              <Globe size={14} className="text-ninja-red dark:text-ninja-yellow" />
               <span>{t.langButtonText}</span>
             </button>
           </div>
@@ -111,16 +113,16 @@ function LoginFormContent() {
                 </div>
               </div>
             </Link>
-            <h1 className="text-2xl font-extrabold text-ninja-dark mt-5">
+            <h1 className="text-2xl font-extrabold text-ninja-dark dark:text-white mt-5">
               {t.welcomeBack}
             </h1>
-            <p className="text-gray-500 mt-1">
+            <p className="text-gray-500 dark:text-white/60 mt-1">
               {t.signInSubtitle}
             </p>
           </div>
 
           {/* Card */}
-          <div className="bg-white rounded-3xl shadow-card p-8">
+          <div className="bg-white dark:bg-[#181818] border border-transparent dark:border-white/10 rounded-3xl shadow-card dark:shadow-none p-8">
             {/* Error */}
             {serverError && (
               <motion.div

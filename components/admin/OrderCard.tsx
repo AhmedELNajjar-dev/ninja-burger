@@ -41,12 +41,12 @@ export function OrderCard({
       initial={isNew ? { scale: 0.95, opacity: 0 } : false}
       animate={{ scale: 1, opacity: 1 }}
       className={cn(
-        'bg-white rounded-2xl border p-5 transition-all shadow-sm relative overflow-hidden',
+        'bg-white dark:bg-[#181818] rounded-2xl border p-5 transition-all shadow-sm dark:shadow-none relative overflow-hidden',
         order.status === 'cancelled'
-          ? 'border-red-200 bg-red-50/30 opacity-80'
+          ? 'border-red-200 dark:border-red-500/30 bg-red-50/30 dark:bg-red-500/5 opacity-80'
           : isNew
           ? 'border-ninja-yellow shadow-[0_0_15px_rgba(245,166,35,0.3)] animate-pulse'
-          : 'border-gray-200'
+          : 'border-gray-200 dark:border-white/10'
       )}
     >
       {isNew && <div className="absolute top-0 right-0 w-full h-1 bg-ninja-yellow" />}
@@ -55,7 +55,7 @@ export function OrderCard({
         <div>
           <div className="flex items-center gap-2">
             <div className="flex items-center gap-2">
-              <h3 className="text-lg font-black text-gray-900">
+              <h3 className="text-lg font-black text-gray-900 dark:text-white">
                 #{order.order_number.toString().padStart(4, '0')}
               </h3>
               {/* Order Type Badge: Pickup vs Delivery */}
@@ -86,7 +86,7 @@ export function OrderCard({
             )}
           </div>
 
-          <div className="flex items-center gap-1 text-sm text-gray-500 mt-1">
+          <div className="flex items-center gap-1 text-sm text-gray-500 dark:text-white/55 mt-1">
             <Clock className="w-4 h-4" />
             <span dir="ltr">{timeAgo(order.created_at)}</span>
           </div>
@@ -98,24 +98,24 @@ export function OrderCard({
         />
       </div>
 
-      <div className="space-y-2.5 mb-4 bg-gray-50 rounded-xl p-3.5 border border-gray-100">
-        <div className="flex items-center gap-2 text-gray-700 flex-wrap">
+      <div className="space-y-2.5 mb-4 bg-gray-50 dark:bg-[#1F1F1F] rounded-xl p-3.5 border border-gray-100 dark:border-white/10">
+        <div className="flex items-center gap-2 text-gray-700 dark:text-white/85 flex-wrap">
           <div className="w-6 flex justify-center">
-            <Phone className="w-4 h-4 text-gray-400" />
+            <Phone className="w-4 h-4 text-gray-400 dark:text-white/50" />
           </div>
           <span className="font-bold">{order.customer_name}</span>
           <a
             href={`tel:${order.customer_phone}`}
-            className="text-sm font-mono text-ninja-red hover:underline font-bold bg-white px-2 py-0.5 rounded border border-gray-200"
+            className="text-sm font-mono text-ninja-red dark:text-ninja-yellow hover:underline font-bold bg-white dark:bg-[#272727] px-2 py-0.5 rounded border border-gray-200 dark:border-white/10"
             dir="ltr"
           >
             {order.customer_phone} 📞
           </a>
         </div>
 
-        <div className="flex items-start gap-2 text-gray-700">
+        <div className="flex items-start gap-2 text-gray-700 dark:text-white/85">
           <div className="w-6 flex justify-center mt-1">
-            <MapPin className="w-4 h-4 text-gray-400" />
+            <MapPin className="w-4 h-4 text-gray-400 dark:text-white/50" />
           </div>
           <div className="flex-1 text-sm leading-relaxed">
             <span className="font-medium">{order.delivery_address}</span>
@@ -125,7 +125,7 @@ export function OrderCard({
                   href={googleMapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-xs text-blue-600 hover:text-blue-800 font-bold bg-blue-50 px-2 py-0.5 rounded-md border border-blue-200"
+                  className="inline-flex items-center gap-1 text-xs text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 font-bold bg-blue-50 dark:bg-blue-500/15 px-2 py-0.5 rounded-md border border-blue-200 dark:border-blue-500/30"
                 >
                   <ExternalLink className="w-3 h-3" />
                   عرض اللوكيشن على Google Maps 🗺️
@@ -136,21 +136,21 @@ export function OrderCard({
         </div>
       </div>
 
-      <div className="border-t border-gray-100 pt-4 mb-4">
-        <p className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">الطلبات</p>
+      <div className="border-t border-gray-100 dark:border-white/10 pt-4 mb-4">
+        <p className="text-xs font-bold text-gray-400 dark:text-white/45 uppercase tracking-wider mb-2">الطلبات</p>
         <ul className="space-y-2">
           {order.items.map((item, idx) => (
             <li key={idx} className="text-sm flex gap-2">
-              <span className="font-bold text-ninja-red">{item.quantity}x</span>
+              <span className="font-bold text-ninja-red dark:text-ninja-yellow">{item.quantity}x</span>
               <div className="flex-1">
-                <p className="font-bold text-gray-900">
+                <p className="font-bold text-gray-900 dark:text-white">
                   {item.name_ar}{' '}
-                  <span className="text-xs font-normal text-gray-500">
+                  <span className="text-xs font-normal text-gray-500 dark:text-white/55">
                     ({SIZE_LABELS[item.size]})
                   </span>
                 </p>
                 {item.addons.length > 0 && (
-                  <p className="text-xs text-gray-500 mt-0.5">
+                  <p className="text-xs text-gray-500 dark:text-white/55 mt-0.5">
                     + {item.addons.map((a) => a.name_ar).join('، ')}
                   </p>
                 )}
@@ -161,17 +161,17 @@ export function OrderCard({
       </div>
 
       {order.notes && (
-        <div className="mb-4 text-sm bg-yellow-50 text-yellow-800 p-3 rounded-xl border border-yellow-100">
+        <div className="mb-4 text-sm bg-yellow-50 dark:bg-yellow-500/10 text-yellow-800 dark:text-yellow-200 p-3 rounded-xl border border-yellow-100 dark:border-yellow-500/25">
           <span className="font-bold block mb-1">ملاحظات العميل:</span>
           {order.notes}
         </div>
       )}
 
       {/* Footer: Total Amount + Edit & Delete Actions */}
-      <div className="border-t border-gray-100 pt-4 flex justify-between items-center">
+      <div className="border-t border-gray-100 dark:border-white/10 pt-4 flex justify-between items-center">
         <div>
-          <span className="font-bold text-gray-400 text-xs block">الإجمالي</span>
-          <span className="text-xl font-black text-gray-900">{order.total_amount} ج</span>
+          <span className="font-bold text-gray-400 dark:text-white/50 text-xs block">الإجمالي</span>
+          <span className="text-xl font-black text-gray-900 dark:text-white">{order.total_amount} ج</span>
         </div>
 
         <div className="flex items-center gap-2">

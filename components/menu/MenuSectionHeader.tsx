@@ -8,11 +8,11 @@ export function MenuSectionHeader() {
 
   return (
     <div className="flex flex-col gap-2 mb-6 max-w-[680px]">
-      <span className="caption-3 uppercase tracking-wider text-ninja-yellow">
+      <span className="caption-3 uppercase tracking-wider text-ninja-red dark:text-ninja-yellow">
         {isArabic ? 'المنيو المباشر' : 'Live menu'}
       </span>
-      <h2 className="heading-3 text-white">{t.menuTitle}</h2>
-      <p className="body-6 text-white/65">
+      <h2 className="heading-3 text-ninja-dark dark:text-white">{t.menuTitle}</h2>
+      <p className="body-6 text-gray-600 dark:text-white/65">
         {isArabic
           ? 'اختر القسم، حدد الحجم، وأضف الإضافات التي تناسبك.'
           : 'Select a category, pick your patty size, and customize toppings.'}

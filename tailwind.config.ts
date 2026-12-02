@@ -1,6 +1,7 @@
 import type { Config } from 'tailwindcss'
 
 const config: Config = {
+  darkMode: 'class',
   content: [
     './pages/**/*.{js,ts,jsx,tsx,mdx}',
     './components/**/*.{js,ts,jsx,tsx,mdx}',
@@ -21,12 +22,12 @@ const config: Config = {
           gray: '#F8F8F8',
         },
         surface: {
-          0: '#000000',
-          1: '#131209',
-          2: '#181818',
-          3: '#1F1F1F',
-          4: '#272727',
-          5: '#313131',
+          0: 'var(--surface-0)',
+          1: 'var(--surface-1)',
+          2: 'var(--surface-2)',
+          3: 'var(--surface-3)',
+          4: 'var(--surface-4)',
+          5: 'var(--surface-5)',
         },
       },
       fontFamily: {

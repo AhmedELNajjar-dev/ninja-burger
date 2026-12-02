@@ -56,7 +56,7 @@ export function HowItWorksSection() {
   return (
     <section
       aria-label={isArabic ? 'كيف تطلب' : 'How it works'}
-      className="bg-[#000000] py-16 sm:py-20 border-t border-white/10"
+      className="bg-surface-0 py-16 sm:py-20 border-t border-gray-200 dark:border-white/10 transition-colors duration-200"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         {/* Problem to solution header */}
@@ -67,15 +67,15 @@ export function HowItWorksSection() {
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.7, ease: BASE_EASE }}
         >
-          <span className="caption-3 uppercase tracking-wider text-ninja-yellow block">
+          <span className="caption-3 uppercase tracking-wider text-ninja-red dark:text-ninja-yellow block">
             {isArabic ? 'ليه نينجا برجر' : 'Why Ninja Burger'}
           </span>
-          <h2 className="heading-3 text-white">
+          <h2 className="heading-3 text-ninja-dark dark:text-white">
             {isArabic
               ? 'بدون انتظار طويل أو عناوين ضائعة في المعادي'
               : 'No cold patties or lost delivery drivers in Maadi'}
           </h2>
-          <p className="body-3 text-white/70">
+          <p className="body-3 text-gray-600 dark:text-white/70">
             {isArabic
               ? 'تطلب مباشرة من المطبخ في ثلاث خطوات واضحة مع أسعار شفافة وتأكيد فوري.'
               : 'Order straight from the kitchen in three clear steps with transparent pricing and instant confirmation.'}
@@ -97,17 +97,17 @@ export function HowItWorksSection() {
                   delay: shouldReduceMotion ? 0 : idx * 0.08,
                   ease: BASE_EASE,
                 }}
-                className="bg-[#181818] border border-white/10 rounded-2xl p-2 flex flex-col"
+                className="bg-white dark:bg-[#181818] border border-gray-200 dark:border-white/10 shadow-card dark:shadow-none rounded-2xl p-2 flex flex-col"
               >
-                <div className="bg-[#1F1F1F] rounded-lg p-6 flex-1 flex flex-col gap-4">
+                <div className="bg-gray-50 dark:bg-[#1F1F1F] rounded-lg p-6 flex-1 flex flex-col gap-4">
                   <div className="flex items-center justify-between">
-                    <div className="w-10 h-10 rounded-lg bg-[#272727] border border-white/10 flex items-center justify-center text-ninja-yellow">
+                    <div className="w-10 h-10 rounded-lg bg-white dark:bg-[#272727] border border-gray-200 dark:border-white/10 flex items-center justify-center text-ninja-red dark:text-ninja-yellow">
                       <Icon size={20} weight="bold" />
                     </div>
-                    <span className="caption-3 text-white/40 font-mono">{step.number}</span>
+                    <span className="caption-3 text-gray-400 dark:text-white/40 font-mono">{step.number}</span>
                   </div>
-                  <h3 className="title-2 text-white">{step.title}</h3>
-                  <p className="body-6 text-white/65">{step.desc}</p>
+                  <h3 className="title-2 text-ninja-dark dark:text-white">{step.title}</h3>
+                  <p className="body-6 text-gray-600 dark:text-white/65">{step.desc}</p>
                 </div>
               </motion.article>
             )

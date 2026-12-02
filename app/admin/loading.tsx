@@ -1,6 +1,6 @@
 export default function AdminLoading() {
   return (
-    <div className="min-h-screen bg-ninja-gray" dir="rtl">
+    <div className="min-h-screen bg-ninja-gray dark:bg-surface-0" dir="rtl">
       {/* Admin Header Skeleton */}
       <header className="bg-ninja-red shadow-ninja sticky top-0 z-40">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">

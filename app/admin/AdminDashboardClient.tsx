@@ -22,6 +22,7 @@ import { NewOrderAlert } from '@/components/admin/NewOrderAlert'
 import { EditOrderModal } from '@/components/admin/EditOrderModal'
 import { DeleteConfirmModal } from '@/components/admin/DeleteConfirmModal'
 import { AdminMenuManagement } from '@/components/admin/AdminMenuManagement'
+import { ThemeToggle } from '@/components/ui/ThemeToggle'
 import type { Order, OrderStatus, Profile, MenuItem, Category, Addon } from '@/types'
 
 interface Props {
@@ -260,7 +261,7 @@ export default function AdminDashboardClient({
       : orders.filter((o) => o.status === filterStatus)
 
   return (
-    <div className="min-h-screen bg-ninja-gray" dir="rtl">
+    <div className="min-h-screen bg-ninja-gray dark:bg-surface-0 text-ninja-dark dark:text-white transition-colors duration-200" dir="rtl">
       {/* New order alert */}
       <AnimatePresence>
         {newOrder && (
@@ -287,6 +288,8 @@ export default function AdminDashboardClient({
               <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
               <span>مباشر</span>
             </div>
+
+            <ThemeToggle className="bg-white/15 hover:bg-white/25 text-white border-white/20 dark:bg-white/15 dark:hover:bg-white/25 dark:border-white/20" />
 
             <button
               onClick={handleRefresh}
@@ -320,23 +323,23 @@ export default function AdminDashboardClient({
         {/* Welcome & Section Navigation */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
           <div>
-            <h1 className="text-2xl sm:text-3xl font-black text-ninja-dark leading-tight">
+            <h1 className="text-2xl sm:text-3xl font-black text-ninja-dark dark:text-white leading-tight">
               لوحة إدارة نينجا برجر 👋
             </h1>
-            <p className="text-gray-500 text-xs sm:text-sm mt-1">
+            <p className="text-gray-500 dark:text-white/60 text-xs sm:text-sm mt-1">
               مرحباً {adminProfile.full_name} — يمكنك إدارة وتعديل الطلبات وقائمة الطعام وحالة التوفر
             </p>
           </div>
 
           {/* Master Tabs: Orders vs Menu */}
-          <div className="inline-flex p-1 bg-white rounded-2xl border border-gray-200 shadow-sm shrink-0">
+          <div className="inline-flex p-1 bg-white dark:bg-[#181818] rounded-2xl border border-gray-200 dark:border-white/10 shadow-sm shrink-0">
             <button
               type="button"
               onClick={() => setActiveTab('orders')}
               className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm transition-all cursor-pointer ${
                 activeTab === 'orders'
                   ? 'bg-ninja-red text-white shadow-ninja'
-                  : 'text-gray-600 hover:text-ninja-dark'
+                  : 'text-gray-600 dark:text-white/70 hover:text-ninja-dark dark:hover:text-white'
               }`}
             >
               <PackageCheck size={18} />
@@ -345,7 +348,7 @@ export default function AdminDashboardClient({
                 className={`text-[10px] px-2 py-0.5 rounded-full font-mono ${
                   activeTab === 'orders'
                     ? 'bg-white/20 text-white'
-                    : 'bg-gray-100 text-gray-600'
+                    : 'bg-gray-100 dark:bg-[#272727] text-gray-600 dark:text-white/75'
                 }`}
               >
                 {orders.length}
@@ -358,7 +361,7 @@ export default function AdminDashboardClient({
               className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm transition-all cursor-pointer ${
                 activeTab === 'menu'
                   ? 'bg-ninja-red text-white shadow-ninja'
-                  : 'text-gray-600 hover:text-ninja-dark'
+                  : 'text-gray-600 dark:text-white/70 hover:text-ninja-dark dark:hover:text-white'
               }`}
             >
               <UtensilsCrossed size={18} />
@@ -367,7 +370,7 @@ export default function AdminDashboardClient({
                 className={`text-[10px] px-2 py-0.5 rounded-full font-mono ${
                   activeTab === 'menu'
                     ? 'bg-white/20 text-white'
-                    : 'bg-gray-100 text-gray-600'
+                    : 'bg-gray-100 dark:bg-[#272727] text-gray-600 dark:text-white/75'
                 }`}
               >
                 {initialMenuItems.length}
@@ -382,21 +385,21 @@ export default function AdminDashboardClient({
             {/* Stats grid */}
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4 mb-6 sm:mb-8">
               {[
-                { label: 'قيد الانتظار', value: stats.pending, color: 'bg-red-50 border-red-200 text-red-700', dot: 'bg-red-500' },
-                { label: 'مؤكدة', value: stats.confirmed, color: 'bg-yellow-50 border-yellow-200 text-yellow-700', dot: 'bg-yellow-500' },
-                { label: 'في التوصيل', value: stats.on_delivery, color: 'bg-blue-50 border-blue-200 text-blue-700', dot: 'bg-blue-500' },
-                { label: 'مكتملة', value: stats.finished, color: 'bg-green-50 border-green-200 text-green-700', dot: 'bg-green-500' },
-                { label: 'ملغية', value: stats.cancelled, color: 'bg-gray-50 border-gray-200 text-gray-500', dot: 'bg-gray-400' },
+                { label: 'قيد الانتظار', value: stats.pending, color: 'bg-red-50 dark:bg-red-500/10 border-red-200 dark:border-red-500/25 text-red-700 dark:text-red-300', dot: 'bg-red-500' },
+                { label: 'مؤكدة', value: stats.confirmed, color: 'bg-yellow-50 dark:bg-yellow-500/10 border-yellow-200 dark:border-yellow-500/25 text-yellow-700 dark:text-yellow-300', dot: 'bg-yellow-500' },
+                { label: 'في التوصيل', value: stats.on_delivery, color: 'bg-blue-50 dark:bg-blue-500/10 border-blue-200 dark:border-blue-500/25 text-blue-700 dark:text-blue-300', dot: 'bg-blue-500' },
+                { label: 'مكتملة', value: stats.finished, color: 'bg-green-50 dark:bg-green-500/10 border-green-200 dark:border-green-500/25 text-green-700 dark:text-green-300', dot: 'bg-green-500' },
+                { label: 'ملغية', value: stats.cancelled, color: 'bg-gray-50 dark:bg-[#181818] border-gray-200 dark:border-white/10 text-gray-500 dark:text-white/60', dot: 'bg-gray-400' },
                 {
                   label: 'إجمالي الإيرادات',
                   value: `${stats.revenue.toLocaleString()} ج`,
-                  color: 'bg-ninja-red/5 border-ninja-red/20 text-ninja-red col-span-2 sm:col-span-1',
+                  color: 'bg-ninja-red/5 dark:bg-ninja-red/15 border-ninja-red/20 dark:border-ninja-red/30 text-ninja-red dark:text-ninja-yellow col-span-2 sm:col-span-1',
                   dot: 'bg-ninja-red',
                 },
               ].map((stat) => (
                 <motion.div
                   key={stat.label}
-                  className={`bg-white border rounded-2xl p-3 sm:p-4 shadow-card ${stat.color}`}
+                  className={`border rounded-2xl p-3 sm:p-4 shadow-card dark:shadow-none ${stat.color}`}
                   whileHover={{ scale: 1.02 }}
                 >
                   <div className="flex items-center gap-1.5 mb-1">
@@ -417,7 +420,7 @@ export default function AdminDashboardClient({
                   className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-all duration-200 border-2 cursor-pointer ${
                     filterStatus === value
                       ? 'bg-ninja-red text-white border-ninja-red shadow-ninja'
-                      : 'bg-white text-gray-600 border-gray-200 hover:border-ninja-red hover:text-ninja-red'
+                      : 'bg-white dark:bg-[#181818] text-gray-600 dark:text-white/70 border-gray-200 dark:border-white/10 hover:border-ninja-red hover:text-ninja-red dark:hover:text-white'
                   }`}
                 >
                   <Icon size={15} />
@@ -427,7 +430,7 @@ export default function AdminDashboardClient({
                       className={`text-xs px-1.5 py-0.5 rounded-full font-bold ${
                         filterStatus === value
                           ? 'bg-white/20 text-white'
-                          : 'bg-gray-100 text-gray-500'
+                          : 'bg-gray-100 dark:bg-[#272727] text-gray-500 dark:text-white/70'
                       }`}
                     >
                       {orders.filter((o) => o.status === value).length}
@@ -439,9 +442,9 @@ export default function AdminDashboardClient({
 
             {/* Orders list */}
             {filteredOrders.length === 0 ? (
-              <div className="text-center py-20 bg-white rounded-3xl border border-gray-150 p-6">
+              <div className="text-center py-20 bg-white dark:bg-[#181818] rounded-3xl border border-gray-150 dark:border-white/10 p-6">
                 <span className="text-6xl">📭</span>
-                <p className="text-gray-400 mt-4 font-semibold">لا توجد طلبات في هذه الفئة</p>
+                <p className="text-gray-400 dark:text-white/50 mt-4 font-semibold">لا توجد طلبات في هذه الفئة</p>
               </div>
             ) : (
               <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">

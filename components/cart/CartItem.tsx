@@ -56,17 +56,17 @@ export function CartItem({ item, onRemove, onQuantityChange }: CartItemProps) {
         )}
 
         <div className="flex items-center justify-between mt-2">
-          <div className="flex items-center gap-3 bg-gray-50 rounded-lg p-1">
+          <div className="flex items-center gap-3 bg-gray-50 dark:bg-[#272727] rounded-lg p-1">
             <button
               onClick={() => onQuantityChange(item.cartId, Math.max(1, item.quantity - 1))}
-              className="w-8 h-8 flex items-center justify-center rounded bg-white shadow-sm text-gray-600 hover:text-ninja-red cursor-pointer"
+              className="w-8 h-8 flex items-center justify-center rounded bg-white dark:bg-[#181818] shadow-sm text-gray-600 dark:text-white/80 hover:text-ninja-red cursor-pointer"
             >
               <Minus className="w-4 h-4" />
             </button>
-            <span className="font-bold w-4 text-center">{item.quantity}</span>
+            <span className="font-bold w-4 text-center text-ninja-dark dark:text-white">{item.quantity}</span>
             <button
               onClick={() => onQuantityChange(item.cartId, item.quantity + 1)}
-              className="w-8 h-8 flex items-center justify-center rounded bg-white shadow-sm text-gray-600 hover:text-ninja-red cursor-pointer"
+              className="w-8 h-8 flex items-center justify-center rounded bg-white dark:bg-[#181818] shadow-sm text-gray-600 dark:text-white/80 hover:text-ninja-red cursor-pointer"
             >
               <Plus className="w-4 h-4" />
             </button>

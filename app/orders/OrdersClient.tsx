@@ -188,19 +188,19 @@ export default function OrdersClient({ initialOrders, userId }: OrdersClientProp
               <motion.div
                 key={order.id}
                 layout
-                className="bg-white rounded-2xl sm:rounded-3xl shadow-card border border-gray-100 overflow-hidden transition-shadow hover:shadow-ninja-lg"
+                className="bg-white dark:bg-[#181818] rounded-2xl sm:rounded-3xl shadow-card dark:shadow-none border border-gray-100 dark:border-white/10 overflow-hidden transition-shadow hover:shadow-ninja-lg"
               >
                 {/* Header info */}
-                <div className="p-4 sm:p-5 border-b border-gray-100 flex flex-wrap items-center justify-between gap-3 bg-gray-50/50">
+                <div className="p-4 sm:p-5 border-b border-gray-100 dark:border-white/10 flex flex-wrap items-center justify-between gap-3 bg-gray-50/50 dark:bg-[#1F1F1F]">
                   <div className="flex items-center gap-3">
                     <div className="bg-ninja-red text-white font-black text-sm sm:text-base w-11 h-11 sm:w-12 sm:h-12 rounded-2xl flex items-center justify-center shadow-ninja">
                       #{String(order.order_number).padStart(4, '0').slice(-4)}
                     </div>
                     <div>
-                      <div className="font-extrabold text-ninja-dark text-base sm:text-lg">
+                      <div className="font-extrabold text-ninja-dark dark:text-white text-base sm:text-lg">
                         طلب #{String(order.order_number).padStart(4, '0')}
                       </div>
-                      <div className="flex items-center gap-1.5 text-gray-400 text-xs mt-0.5">
+                      <div className="flex items-center gap-1.5 text-gray-400 dark:text-white/50 text-xs mt-0.5">
                         <Calendar size={13} />
                         <span>{formatDate(order.created_at)}</span>
                       </div>
@@ -236,20 +236,20 @@ export default function OrdersClient({ initialOrders, userId }: OrdersClientProp
 
                 {/* Real-time Visual Progress Stepper or Cancelled Banner */}
                 {order.status === 'cancelled' ? (
-                  <div className="mx-4 sm:mx-6 my-4 p-3.5 bg-gray-50 border border-gray-200 rounded-2xl flex items-center gap-3 text-gray-700">
-                    <div className="w-9 h-9 rounded-full bg-red-100 text-red-600 flex items-center justify-center shrink-0">
+                  <div className="mx-4 sm:mx-6 my-4 p-3.5 bg-gray-50 dark:bg-[#1F1F1F] border border-gray-200 dark:border-white/10 rounded-2xl flex items-center gap-3 text-gray-700 dark:text-white/80">
+                    <div className="w-9 h-9 rounded-full bg-red-100 dark:bg-red-500/20 text-red-600 dark:text-red-300 flex items-center justify-center shrink-0">
                       <XCircle size={20} />
                     </div>
                     <div>
-                      <p className="font-bold text-gray-900 text-sm">{t.orderCancelledTitle}</p>
-                      <p className="text-gray-500 text-xs mt-0.5">{t.orderCancelledDesc}</p>
+                      <p className="font-bold text-gray-900 dark:text-white text-sm">{t.orderCancelledTitle}</p>
+                      <p className="text-gray-500 dark:text-white/60 text-xs mt-0.5">{t.orderCancelledDesc}</p>
                     </div>
                   </div>
                 ) : (
                 <div className="px-4 sm:px-6 pt-5 pb-3">
                   <div className="relative flex items-center justify-between">
                     {/* Connecting line */}
-                    <div className="absolute top-1/2 start-3 end-3 -translate-y-1/2 h-1 bg-gray-200 -z-0" />
+                    <div className="absolute top-1/2 start-3 end-3 -translate-y-1/2 h-1 bg-gray-200 dark:bg-white/15 -z-0" />
                     <div
                       className="absolute top-1/2 start-3 -translate-y-1/2 h-1 bg-gradient-to-r from-ninja-red to-ninja-yellow transition-all duration-700 -z-0"
                       style={{

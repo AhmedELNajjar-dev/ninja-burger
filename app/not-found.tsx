@@ -2,18 +2,18 @@ import Link from 'next/link'
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen bg-[#000000] text-white flex items-center justify-center px-4 py-16">
-      <div className="max-w-md w-full bg-[#181818] border border-white/10 rounded-2xl p-2">
-        <div className="bg-[#1F1F1F] rounded-lg p-8 text-center space-y-6">
-          <div className="w-16 h-16 rounded-xl bg-[#272727] border border-white/10 flex items-center justify-center mx-auto text-3xl select-none">
+    <div className="min-h-screen bg-surface-0 text-ninja-dark dark:text-white flex items-center justify-center px-4 py-16">
+      <div className="max-w-md w-full bg-white dark:bg-[#181818] border border-gray-200 dark:border-white/10 shadow-card dark:shadow-none rounded-2xl p-2">
+        <div className="bg-gray-50 dark:bg-[#1F1F1F] rounded-lg p-8 text-center space-y-6">
+          <div className="w-16 h-16 rounded-xl bg-white dark:bg-[#272727] border border-gray-200 dark:border-white/10 flex items-center justify-center mx-auto text-3xl select-none">
             🥷
           </div>
           <div className="space-y-2">
-            <span className="caption-3 uppercase tracking-wider text-ninja-yellow block">
+            <span className="caption-3 uppercase tracking-wider text-ninja-red dark:text-ninja-yellow block">
               404
             </span>
-            <h1 className="heading-4 text-white">الصفحة غير موجودة</h1>
-            <p className="body-6 text-white/65">
+            <h1 className="heading-4 text-ninja-dark dark:text-white">الصفحة غير موجودة</h1>
+            <p className="body-6 text-gray-600 dark:text-white/65">
               يبدو أن الرابط الذي فتحته غير متاح أو تم نقله. يمكنك العودة إلى القائمة الرئيسية لطلب وجبتك.
             </p>
           </div>

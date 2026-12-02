@@ -118,7 +118,7 @@ export function Modal({ isOpen, onClose, title, children, size = 'md' }: ModalPr
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
             className={cn(
-              'relative w-full bg-white rounded-3xl shadow-2xl overflow-hidden max-h-[92vh] flex flex-col focus:outline-none',
+              'relative w-full bg-white dark:bg-[#181818] border border-transparent dark:border-white/10 text-ninja-dark dark:text-white rounded-3xl shadow-2xl overflow-hidden max-h-[92vh] flex flex-col focus:outline-none',
               sizes[size]
             )}
             role="dialog"
@@ -126,11 +126,11 @@ export function Modal({ isOpen, onClose, title, children, size = 'md' }: ModalPr
             aria-label={title || 'Modal'}
           >
             {title && (
-              <div className="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-gray-100 shrink-0">
-                <h3 className="text-lg sm:text-xl font-black text-gray-900">{title}</h3>
+              <div className="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-gray-100 dark:border-white/10 shrink-0">
+                <h3 className="text-lg sm:text-xl font-black text-gray-900 dark:text-white">{title}</h3>
                 <button
                   onClick={onClose}
-                  className="p-1.5 text-gray-400 hover:text-gray-600 rounded-full hover:bg-gray-100 transition-colors"
+                  className="p-1.5 text-gray-400 hover:text-gray-600 dark:text-white/60 dark:hover:text-white rounded-full hover:bg-gray-100 dark:hover:bg-white/10 transition-colors"
                   aria-label={isArabic ? 'إغلاق' : 'Close'}
                 >
                   <X className="w-5 h-5" />
@@ -140,7 +140,7 @@ export function Modal({ isOpen, onClose, title, children, size = 'md' }: ModalPr
             {!title && (
               <button
                 onClick={onClose}
-                className="absolute top-3 end-3 p-1.5 z-10 text-gray-400 hover:text-gray-600 rounded-full hover:bg-gray-100 transition-colors"
+                className="absolute top-3 end-3 p-1.5 z-10 text-gray-400 hover:text-gray-600 dark:text-white/60 dark:hover:text-white rounded-full hover:bg-gray-100 dark:hover:bg-white/10 transition-colors"
                 aria-label={isArabic ? 'إغلاق' : 'Close'}
               >
                 <X className="w-5 h-5" />
