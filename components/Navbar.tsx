@@ -2,8 +2,15 @@
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
-import { ShoppingCart, Menu, User, LogOut, ShieldCheck, X, Globe } from 'lucide-react';
+import { usePathname, useRouter } from 'next/navigation';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import {
+  ShoppingCart,
+  User,
+  SignOut,
+  ShieldCheck,
+  Globe,
+} from '@phosphor-icons/react';
 import { cn } from './ui/cn';
 import { useCartStore } from '@/store/cartStore';
 import { createClient } from '@/lib/supabase/client';
@@ -14,8 +21,12 @@ interface NavbarProps {
   profile?: Profile | null;
 }
 
+const BASE_EASE = [0.22, 1, 0.36, 1] as const;
+
 export function Navbar({ profile }: NavbarProps = {}) {
   const router = useRouter();
+  const pathname = usePathname();
+  const shouldReduceMotion = useReducedMotion();
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { t, isArabic, toggleLanguage } = useTranslation();
@@ -23,188 +34,285 @@ export function Navbar({ profile }: NavbarProps = {}) {
   const totalItems = items.reduce((acc, item) => acc + item.quantity, 0);
 
   useEffect(() => {
+    let ticking = false;
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 10);
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          setIsScrolled(window.scrollY > 12);
+          ticking = false;
+        });
+        ticking = true;
+      }
     };
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  useEffect(() => {
+    setMobileMenuOpen(false);
+  }, [pathname]);
 
   const handleSignOut = async () => {
     const supabase = createClient();
     await supabase.auth.signOut();
     useCartStore.getState().clearCart();
+    setMobileMenuOpen(false);
     router.refresh();
     window.location.href = '/';
   };
 
   const firstName = profile?.full_name?.split(' ')[0] ?? '';
 
+  const navLinks = [
+    { href: '/', label: t.menu, active: pathname === '/' },
+    ...(profile
+      ? [{ href: '/orders', label: t.myOrders, active: pathname.startsWith('/orders') }]
+      : []),
+    ...(profile?.role === 'admin'
+      ? [{ href: '/admin', label: t.adminDashboard, active: pathname.startsWith('/admin'), isAdmin: true }]
+      : []),
+  ];
+
+  // Cap stagger total sequence at 400ms per B7
+  const getStaggerDelay = (index: number) => Math.min(index * 0.06, 0.4);
+
   return (
-    <header
-      className={cn(
-        'sticky top-0 z-50 w-full transition-all duration-200 bg-ninja-red text-white',
-        isScrolled ? 'shadow-md py-3' : 'py-4'
-      )}
-    >
-      <div className="container mx-auto px-4 flex items-center justify-between">
-        <div className="flex items-center gap-6">
-          <Link href="/" className="flex items-center gap-2 text-2xl font-black tracking-tight">
-            <span>NINJA</span>
-            <span className="text-ninja-yellow">BURGER</span>
-            <span className="text-2xl">🥷</span>
-          </Link>
-          <nav className="hidden md:flex items-center gap-6 text-sm font-bold">
-            <Link href="/" className="hover:text-ninja-yellow transition-colors">
-              {t.menu}
-            </Link>
-            {profile && (
-              <Link href="/orders" className="hover:text-ninja-yellow transition-colors">
-                {t.myOrders}
-              </Link>
-            )}
-            {profile?.role === 'admin' && (
-              <Link
-                href="/admin"
-                className="flex items-center gap-1 text-ninja-yellow hover:text-white transition-colors bg-white/10 px-2.5 py-1 rounded-lg"
-              >
-                <ShieldCheck size={16} />
-                {t.adminDashboard}
-              </Link>
-            )}
-          </nav>
-        </div>
-
-        <div className="flex items-center gap-2.5 sm:gap-3">
-          {/* Language Switcher Button (Desktop & Mobile) */}
-          <button
-            onClick={toggleLanguage}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-black bg-white/15 hover:bg-white/25 active:scale-95 transition-all border border-white/20 text-white cursor-pointer shadow-sm"
-            title={isArabic ? 'Switch language to English' : 'التحويل إلى اللغة العربية'}
-          >
-            <Globe className="w-3.5 h-3.5 text-ninja-yellow" />
-            <span>{t.langButtonText}</span>
-          </button>
-
-          {/* Cart button */}
-          <button
-            className="relative p-2 hover:bg-red-700 rounded-full transition-colors flex items-center cursor-pointer"
-            onClick={() => useCartStore.setState({ isCartOpen: true })}
-            title={t.cart}
-          >
-            <ShoppingCart className="w-6 h-6" />
-            {totalItems > 0 && (
-              <span className="absolute top-0 right-0 bg-ninja-yellow text-red-900 text-xs font-bold w-5 h-5 flex items-center justify-center rounded-full transform translate-x-1 -translate-y-1 shadow">
-                {totalItems}
-              </span>
-            )}
-          </button>
-
-          {/* User auth state buttons (desktop) */}
-          {profile ? (
-            <div className="hidden md:flex items-center gap-3">
-              <span className="text-sm font-bold bg-white/15 px-3 py-1.5 rounded-full flex items-center gap-1.5">
-                <User size={15} />
-                {firstName}
-              </span>
-              <button
-                onClick={handleSignOut}
-                className="p-2 hover:bg-red-700 rounded-full transition-colors text-white/80 hover:text-white cursor-pointer"
-                title={t.logout}
-              >
-                <LogOut size={18} />
-              </button>
-            </div>
-          ) : (
-            <div className="hidden md:flex items-center gap-2">
-              <Link
-                href="/login"
-                className="bg-white text-ninja-red hover:bg-ninja-yellow hover:text-white px-4 py-1.5 rounded-full font-bold text-sm transition-all shadow-sm"
-              >
-                {t.login}
-              </Link>
-              <Link
-                href="/register"
-                className="border-2 border-white/80 text-white hover:bg-white hover:text-ninja-red px-3 py-1 rounded-full font-bold text-sm transition-all"
-              >
-                {t.register}
-              </Link>
-            </div>
+    <>
+      <header className="fixed top-4 inset-x-0 z-50 px-3 pointer-events-none flex justify-center">
+        <div
+          className={cn(
+            'pointer-events-auto flex items-center justify-between gap-3 sm:gap-6 px-3 sm:px-4 py-2 rounded-2xl border backdrop-blur-xl transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] max-w-full',
+            isScrolled
+              ? 'bg-[#181818]/90 border-white/15 shadow-lg'
+              : 'bg-[#181818]/75 border-white/10'
           )}
-
-          {/* Hamburger toggle for mobile */}
-          <button
-            onClick={() => setMobileMenuOpen((v) => !v)}
-            className="md:hidden p-2 hover:bg-red-700 rounded-full transition-colors cursor-pointer"
-            aria-label="Menu"
-          >
-            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-          </button>
-        </div>
-      </div>
-
-      {/* Mobile drawer */}
-      {mobileMenuOpen && (
-        <div className="md:hidden bg-ninja-red-dark border-t border-white/10 px-4 py-4 space-y-3">
+        >
+          {/* Brand */}
           <Link
             href="/"
-            onClick={() => setMobileMenuOpen(false)}
-            className="block text-base font-bold py-2 border-b border-white/10"
+            className="flex items-center gap-2 shrink-0 rounded-lg px-2 py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-ninja-yellow"
           >
-            🍔 {t.menu}
+            <span className="text-xl leading-none select-none" aria-hidden="true">
+              🥷
+            </span>
+            <span className="title-3 font-bold tracking-tight text-white">
+              NINJA <span className="text-ninja-yellow">BURGER</span>
+            </span>
           </Link>
-          {profile ? (
-            <>
+
+          {/* Desktop Navigation */}
+          <nav aria-label="Main navigation" className="hidden md:flex items-center gap-1">
+            {navLinks.map((link) => (
               <Link
-                href="/orders"
-                onClick={() => setMobileMenuOpen(false)}
-                className="block text-base font-bold py-2 border-b border-white/10"
+                key={link.href}
+                href={link.href}
+                aria-current={link.active ? 'page' : undefined}
+                className={cn(
+                  'title-4 px-3 py-2 rounded-lg transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] flex items-center gap-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-ninja-yellow',
+                  link.active
+                    ? 'bg-[#272727] text-white'
+                    : 'text-white/70 hover:text-white hover:bg-white/5',
+                  link.isAdmin && 'text-ninja-yellow'
+                )}
               >
-                📦 {t.myOrders}
+                {link.isAdmin && <ShieldCheck size={16} weight="bold" />}
+                <span>{link.label}</span>
               </Link>
-              {profile.role === 'admin' && (
-                <Link
-                  href="/admin"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="block text-base font-bold py-2 text-ninja-yellow border-b border-white/10"
-                >
-                  🛡️ {t.adminDashboard}
-                </Link>
+            ))}
+          </nav>
+
+          {/* Actions */}
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={toggleLanguage}
+              className="button-xsm flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#272727] hover:bg-[#313131] active:scale-[0.98] text-white border border-white/10 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-ninja-yellow"
+              title={isArabic ? 'Switch language to English' : 'التحويل إلى اللغة العربية'}
+            >
+              <Globe size={16} weight="bold" className="text-ninja-yellow" />
+              <span>{t.langButtonText}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => useCartStore.setState({ isCartOpen: true })}
+              aria-label={t.cart}
+              title={t.cart}
+              className="relative p-2 rounded-lg bg-[#272727] hover:bg-[#313131] active:scale-[0.98] text-white border border-white/10 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-ninja-yellow"
+            >
+              <ShoppingCart size={20} weight="bold" />
+              {totalItems > 0 && (
+                <span className="caption-3 absolute -top-1.5 -end-1.5 bg-ninja-red text-white min-w-[20px] h-5 px-1 flex items-center justify-center rounded-full">
+                  {totalItems}
+                </span>
               )}
-              <div className="flex items-center justify-between pt-2">
-                <span className="text-sm font-bold text-white/90">
-                  👤 {firstName}
+            </button>
+
+            {profile ? (
+              <div className="hidden md:flex items-center gap-2">
+                <span className="title-4 bg-[#272727] border border-white/10 px-3 py-2 rounded-lg flex items-center gap-1.5 text-white">
+                  <User size={16} weight="bold" className="text-ninja-yellow" />
+                  <span>{firstName}</span>
                 </span>
                 <button
+                  type="button"
                   onClick={handleSignOut}
-                  className="flex items-center gap-1.5 text-xs bg-white/20 px-3 py-1.5 rounded-full font-bold hover:bg-white/30 cursor-pointer"
+                  aria-label={t.logout}
+                  title={t.logout}
+                  className="p-2 rounded-lg text-white/70 hover:text-white hover:bg-white/10 active:scale-[0.98] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-ninja-yellow"
                 >
-                  <LogOut size={14} />
-                  {t.logout}
+                  <SignOut size={18} weight="bold" />
                 </button>
               </div>
-            </>
-          ) : (
-            <div className="pt-2 flex flex-col gap-2">
-              <Link
-                href="/login"
-                onClick={() => setMobileMenuOpen(false)}
-                className="w-full text-center bg-white text-ninja-red font-bold py-2.5 rounded-xl shadow-sm text-base"
-              >
-                {t.login}
-              </Link>
-              <Link
-                href="/register"
-                onClick={() => setMobileMenuOpen(false)}
-                className="w-full text-center border-2 border-white text-white font-bold py-2.5 rounded-xl text-base"
-              >
-                {t.register}
-              </Link>
-            </div>
-          )}
+            ) : (
+              <div className="hidden md:flex items-center gap-2">
+                <Link
+                  href="/login"
+                  className="button-sm bg-ninja-red hover:bg-ninja-red-dark active:scale-[0.98] text-white px-3 py-2 rounded-lg transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] focus:outline-none focus-visible:ring-2 focus-visible:ring-ninja-yellow"
+                >
+                  {t.login}
+                </Link>
+              </div>
+            )}
+
+            {/* Animated menu toggle (B7) */}
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((v) => !v)}
+              aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={mobileMenuOpen}
+              className="md:hidden relative w-9 h-9 rounded-lg bg-[#272727] hover:bg-[#313131] border border-white/10 flex items-center justify-center cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-ninja-yellow"
+            >
+              <span className="sr-only">{mobileMenuOpen ? 'Close menu' : 'Open menu'}</span>
+              <div className="w-4 h-3 relative flex flex-col justify-between">
+                <span
+                  className={cn(
+                    'block h-0.5 w-full bg-white rounded-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] origin-center',
+                    mobileMenuOpen ? 'translate-y-[5px] rotate-45' : ''
+                  )}
+                />
+                <span
+                  className={cn(
+                    'block h-0.5 w-full bg-white rounded-full transition-opacity duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]',
+                    mobileMenuOpen ? 'opacity-0' : 'opacity-100'
+                  )}
+                />
+                <span
+                  className={cn(
+                    'block h-0.5 w-full bg-white rounded-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] origin-center',
+                    mobileMenuOpen ? '-translate-y-[5px] -rotate-45' : ''
+                  )}
+                />
+              </div>
+            </button>
+          </div>
         </div>
-      )}
-    </header>
+      </header>
+
+      {/* Full-height blurred mobile drawer (B7) */}
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3, ease: BASE_EASE }}
+            className="fixed inset-0 z-40 md:hidden bg-[#000000]/95 backdrop-blur-2xl pt-24 px-6 pb-8 flex flex-col justify-between"
+          >
+            <nav aria-label="Mobile navigation" className="flex flex-col gap-3">
+              {navLinks.map((link, idx) => (
+                <motion.div
+                  key={link.href}
+                  initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 24 }}
+                  animate={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
+                  transition={{
+                    duration: 0.5,
+                    delay: getStaggerDelay(idx),
+                    ease: BASE_EASE,
+                  }}
+                >
+                  <Link
+                    href={link.href}
+                    aria-current={link.active ? 'page' : undefined}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={cn(
+                      'heading-5 flex items-center gap-3 px-4 py-3 rounded-xl border transition-colors duration-300',
+                      link.active
+                        ? 'bg-[#1F1F1F] border-white/15 text-white'
+                        : 'bg-[#181818] border-white/10 text-white/80 hover:text-white'
+                    )}
+                  >
+                    {link.isAdmin && <ShieldCheck size={20} weight="bold" className="text-ninja-yellow" />}
+                    <span>{link.label}</span>
+                  </Link>
+                </motion.div>
+              ))}
+
+              {!profile && (
+                <>
+                  <motion.div
+                    initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 24 }}
+                    animate={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
+                    transition={{
+                      duration: 0.5,
+                      delay: getStaggerDelay(navLinks.length),
+                      ease: BASE_EASE,
+                    }}
+                  >
+                    <Link
+                      href="/login"
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="heading-5 flex items-center justify-center px-4 py-3 rounded-xl bg-ninja-red text-white"
+                    >
+                      {t.login}
+                    </Link>
+                  </motion.div>
+                  <motion.div
+                    initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 24 }}
+                    animate={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
+                    transition={{
+                      duration: 0.5,
+                      delay: getStaggerDelay(navLinks.length + 1),
+                      ease: BASE_EASE,
+                    }}
+                  >
+                    <Link
+                      href="/register"
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="heading-5 flex items-center justify-center px-4 py-3 rounded-xl bg-[#181818] border border-white/15 text-white"
+                    >
+                      {t.register}
+                    </Link>
+                  </motion.div>
+                </>
+              )}
+            </nav>
+
+            {profile && (
+              <motion.div
+                initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 24 }}
+                animate={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.24, ease: BASE_EASE }}
+                className="border-t border-white/10 pt-4 flex items-center justify-between"
+              >
+                <div className="flex items-center gap-2 text-white">
+                  <User size={20} weight="bold" className="text-ninja-yellow" />
+                  <span className="title-3">{profile.full_name}</span>
+                </div>
+                <button
+                  type="button"
+                  onClick={handleSignOut}
+                  className="button-sm flex items-center gap-2 px-3 py-2 rounded-lg bg-[#272727] text-white"
+                >
+                  <SignOut size={16} weight="bold" />
+                  <span>{t.logout}</span>
+                </button>
+              </motion.div>
+            )}
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
   );
 }
 

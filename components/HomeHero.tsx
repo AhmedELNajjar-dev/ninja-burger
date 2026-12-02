@@ -1,93 +1,158 @@
 'use client'
 
-import { motion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
+import { ArrowDown, Clock, Flame, MapPin } from '@phosphor-icons/react'
 import { useTranslation } from '@/lib/useTranslation'
+
+const BASE_EASE = [0.22, 1, 0.36, 1] as const
 
 export default function HomeHero() {
   const { t, isArabic } = useTranslation()
+  const shouldReduceMotion = useReducedMotion()
 
   return (
-    <section className="relative bg-ninja-gradient overflow-hidden min-h-[240px] sm:min-h-[320px] flex items-center">
-      {/* Background pattern */}
-      <div className="absolute inset-0 bg-hero-pattern opacity-25" />
-
-      {/* Decorative circles */}
-      <div className="absolute -top-16 -left-16 w-48 sm:w-64 h-48 sm:h-64 bg-white/5 rounded-full pointer-events-none" />
-      <div className="absolute -bottom-20 -right-20 w-56 sm:w-80 h-56 sm:h-80 bg-black/10 rounded-full pointer-events-none" />
-
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 flex flex-col sm:flex-row items-center justify-between gap-6 w-full">
-        {/* Text content */}
-        <motion.div
-          className={`flex-1 text-center ${isArabic ? 'sm:text-right' : 'sm:text-left'}`}
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, ease: 'easeOut' }}
-        >
-          {/* Logo-style heading */}
-          <div className="inline-flex items-center gap-3 mb-2 sm:mb-3">
-            <span className="text-4xl sm:text-5xl select-none">🥷</span>
-            <div className={isArabic ? 'text-right' : 'text-left'}>
-              <div className="text-3xl sm:text-5xl font-black text-white leading-none tracking-tight">
-                NINJA
-              </div>
-              <div className="text-2xl sm:text-4xl font-black text-ninja-yellow leading-none tracking-tight">
-                BURGER
-              </div>
-            </div>
-          </div>
-
-          <motion.p
-            className="text-white/95 text-base sm:text-xl font-bold mb-1"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.2, duration: 0.4 }}
+    <section
+      aria-label={isArabic ? 'القسم الرئيسي' : 'Hero'}
+      className="relative bg-[#000000] pt-28 pb-16 sm:pt-32 sm:pb-20 overflow-hidden"
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          {/* Copy & Single Primary CTA (A2 + B5) */}
+          <motion.div
+            className="lg:col-span-7 flex flex-col items-start gap-6"
+            initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 24 }}
+            animate={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: BASE_EASE }}
           >
-            {t.brandTagline}
-          </motion.p>
-          <motion.p
-            className="text-white/80 text-xs sm:text-sm max-w-sm mx-auto sm:mx-0"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.3, duration: 0.4 }}
-          >
-            {t.heroDesc}
-          </motion.p>
-
-          {/* CTA & Address */}
-          <div className={`flex flex-wrap items-center justify-center ${isArabic ? 'sm:justify-start' : 'sm:justify-start'} gap-3 mt-4 sm:mt-6`}>
-            <motion.a
-              href="#menu"
-              className="inline-flex items-center gap-2 bg-ninja-yellow hover:bg-ninja-yellow-dark text-white font-extrabold px-6 sm:px-8 py-2.5 sm:py-3 rounded-2xl shadow-lg transition-all text-sm sm:text-base shadow-ninja"
-              whileHover={{ scale: 1.04 }}
-              whileTap={{ scale: 0.96 }}
-            >
-              {t.orderNow}
-            </motion.a>
-
-            <div className="text-white/70 text-xs flex items-center gap-1">
-              <span>📍 {isArabic ? '156 شارع 9، ميدان دمشق، المعادي' : '156 Street 9, Damascus Sq, Maadi'}</span>
-            </div>
-          </div>
-        </motion.div>
-
-        {/* Decorative burger illustration */}
-        <motion.div
-          className="shrink-0 flex items-center justify-center select-none"
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-        >
-          <div className="relative">
-            <div className="w-36 h-36 sm:w-48 sm:h-48 rounded-full bg-white/10 flex items-center justify-center backdrop-blur-sm border-2 border-white/20 shadow-2xl">
-              <span className="text-7xl sm:text-9xl filter drop-shadow-2xl animate-float">
-                🍔
+            {/* Proof / Context Pill */}
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#181818] border border-white/10 text-white/80 caption-4">
+              <Flame size={16} weight="fill" className="text-ninja-yellow shrink-0" />
+              <span>
+                {isArabic
+                  ? 'شارع 9، المعادي · تجهيز خلال 15 إلى 25 دقيقة'
+                  : 'Street 9, Maadi · Fresh off the grill in 15 to 25 mins'}
               </span>
             </div>
-            <div className="absolute -bottom-2 -end-2 bg-ninja-yellow text-red-900 text-xs font-black px-3 py-1 rounded-full shadow-lg border border-white/30">
-              {t.freshDaily}
+
+            {/* Hero Heading: max-w-[680px], text-only gradient, meaningful line breaks */}
+            <h1
+              className={`heading-1 max-w-[680px] bg-clip-text text-transparent ${
+                isArabic
+                  ? 'bg-gradient-to-l from-[#FFFFFF] to-[#9B9B9B]'
+                  : 'bg-gradient-to-r from-[#FFFFFF] to-[#9B9B9B]'
+              }`}
+            >
+              {isArabic ? (
+                <>
+                  سماش برجر طازج
+                  <br />
+                  يوصلك سخن في المعادي
+                </>
+              ) : (
+                <>
+                  Fresh charcoal smash burgers
+                  <br />
+                  delivered hot in Maadi
+                </>
+              )}
+            </h1>
+
+            {/* Subheadline: max-w-[680px], no hyphens */}
+            <p className="body-3 max-w-[680px] text-white/75 text-base sm:text-lg">
+              {isArabic
+                ? 'سندوتشات بيف سماش وتشيكن مقرمشة تتحضر عند الطلب بمكونات طازجة يومياً، مع تتبع مباشر وتثبيت موقعك بدقة.'
+                : 'Hand pressed beef smash and crispy chicken crafted to order with daily fresh ingredients, live order updates, and pin accurate Maadi delivery.'}
+            </p>
+
+            {/* Single Primary CTA + Proof Signal */}
+            <div className="flex flex-wrap items-center gap-4 pt-2">
+              <a
+                href="#menu"
+                className="button-md inline-flex items-center gap-2 bg-ninja-red hover:bg-ninja-red-dark active:scale-[0.98] text-white px-4 py-3 rounded-xl transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] focus:outline-none focus-visible:ring-2 focus-visible:ring-ninja-yellow focus-visible:ring-offset-2 focus-visible:ring-offset-[#000000]"
+              >
+                <span>{t.orderNow}</span>
+                <ArrowDown size={18} weight="bold" />
+              </a>
+
+              <div className="flex items-center gap-2 caption-2 text-white/60">
+                <MapPin size={16} weight="bold" className="text-ninja-yellow shrink-0" />
+                <span>
+                  {isArabic
+                    ? '156 شارع 9، ميدان دمشق'
+                    : '156 Street 9, Damascus Sq'}
+                </span>
+              </div>
             </div>
-          </div>
-        </motion.div>
+
+            {/* Proof bar (no invented stats; placeholder for verified rating) */}
+            <div className="flex flex-wrap items-center gap-6 pt-4 border-t border-white/10 w-full max-w-[680px]">
+              <div className="flex items-center gap-2 caption-2 text-white/70">
+                <Clock size={16} weight="bold" className="text-ninja-yellow shrink-0" />
+                <span>
+                  {isArabic
+                    ? 'يومياً 12:00 ظهراً حتى 2:00 صباحاً'
+                    : 'Daily 12:00 PM to 2:00 AM'}
+                </span>
+              </div>
+              <div className="caption-2 text-white/70">
+                {isArabic
+                  ? 'تقييم العملاء: {{customerRating}}'
+                  : 'Customer rating: {{customerRating}}'}
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Hero Visual Card (B3 nested radius: outer rounded-2xl (16px) - p-2 (8px) = inner rounded-lg (8px)) */}
+          <motion.div
+            className="lg:col-span-5"
+            initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 24 }}
+            animate={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.12, ease: BASE_EASE }}
+          >
+            <div className="bg-[#181818] border border-white/10 rounded-2xl p-2">
+              <div className="bg-[#1F1F1F] rounded-lg p-6 sm:p-8 flex flex-col items-center text-center gap-6">
+                <div className="w-28 h-28 sm:w-36 sm:h-36 rounded-2xl bg-[#272727] border border-white/10 flex items-center justify-center select-none">
+                  <span className="text-6xl sm:text-7xl" role="img" aria-label="Ninja Burger">
+                    🍔
+                  </span>
+                </div>
+
+                <div className="space-y-2 max-w-xs">
+                  <div className="caption-3 uppercase tracking-wider text-ninja-yellow">
+                    {t.freshDaily}
+                  </div>
+                  <h2 className="heading-5 text-white">
+                    {isArabic ? 'نينجا سماش الأصلي' : 'Signature Ninja Smash'}
+                  </h2>
+                  <p className="body-6 text-white/65">
+                    {isArabic
+                      ? 'لحم بقري صافي مشوي على الصاج مع جبن شيدر ذائب وصوص نينجا الخاص.'
+                      : 'Pure smashed beef seared on flat iron with melted cheddar and house Ninja sauce.'}
+                  </p>
+                </div>
+
+                <div className="w-full grid grid-cols-2 gap-2 pt-2 border-t border-white/10">
+                  <div className="bg-[#181818] rounded-lg p-3 text-center">
+                    <div className="caption-5 text-white/50">
+                      {isArabic ? 'الاستلام من الفرع' : 'Branch pickup'}
+                    </div>
+                    <div className="title-4 text-white mt-1">
+                      {isArabic ? 'مجاناً' : 'Free'}
+                    </div>
+                  </div>
+                  <div className="bg-[#181818] rounded-lg p-3 text-center">
+                    <div className="caption-5 text-white/50">
+                      {isArabic ? 'الدفع' : 'Payment'}
+                    </div>
+                    <div className="title-4 text-white mt-1">
+                      {isArabic ? 'عند الاستلام' : 'Cash on delivery'}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        </div>
       </div>
     </section>
   )

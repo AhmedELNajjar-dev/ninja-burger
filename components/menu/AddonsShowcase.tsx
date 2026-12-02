@@ -2,8 +2,8 @@
 
 import React, { useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { motion, AnimatePresence } from 'framer-motion'
-import { Sparkles, Plus, Check, X, AlertCircle, ShoppingBag, CheckCircle2 } from 'lucide-react'
+import { motion, useReducedMotion } from 'framer-motion'
+import { Sparkle, Plus, Check, ShoppingBag } from '@phosphor-icons/react'
 import type { Addon, AddonOption } from '@/types'
 import { useTranslation } from '@/lib/useTranslation'
 import { useCartStore } from '@/store/cartStore'
@@ -15,6 +15,8 @@ interface AddonsShowcaseProps {
   addons: Addon[]
   isLoggedIn?: boolean
 }
+
+const BASE_EASE = [0.22, 1, 0.36, 1] as const
 
 const ADDON_EMOJIS: Record<string, string> = {
   'إضافة بيكون': '🥓',
@@ -47,21 +49,17 @@ const ADDON_EMOJIS: Record<string, string> = {
 export function AddonsShowcase({ addons, isLoggedIn }: AddonsShowcaseProps) {
   const router = useRouter()
   const { t, isArabic } = useTranslation()
+  const shouldReduceMotion = useReducedMotion()
   const addItem = useCartStore((state) => state.addItem)
 
-  // Only display standalone items (sides, drinks, sauce cups).
-  // Sandwich toppings are strictly customized inside the sandwich card!
   const standaloneAddons = addons.filter((addon) => !isSandwichTopping(addon))
 
-  // Auth Modal state
   const [showAuthModal, setShowAuthModal] = useState(false)
-
-  // Flavor selection modal state
   const [activeAddonWithOptions, setActiveAddonWithOptions] = useState<Addon | null>(null)
   const [selectedOptionId, setSelectedOptionId] = useState<string | null>(null)
+  const [optionError, setOptionError] = useState<string | null>(null)
   const [justAddedId, setJustAddedId] = useState<string | null>(null)
 
-  // Helper to get options for an addon (with fallback to default sauce/drink options if empty)
   const getAddonOptions = (addon: Addon): AddonOption[] => {
     if (addon.options && addon.options.length > 0) {
       return addon.options
@@ -78,7 +76,6 @@ export function AddonsShowcase({ addons, isLoggedIn }: AddonsShowcaseProps) {
     return []
   }
 
-  // Handle direct add for items without options
   const handleDirectAdd = (addon: Addon) => {
     if (!isLoggedIn) {
       setShowAuthModal(true)
@@ -98,7 +95,6 @@ export function AddonsShowcase({ addons, isLoggedIn }: AddonsShowcaseProps) {
     setTimeout(() => setJustAddedId(null), 1500)
   }
 
-  // Handle opening flavor modal for items with options
   const handleOpenOptionModal = (addon: Addon) => {
     if (!isLoggedIn) {
       setShowAuthModal(true)
@@ -106,13 +102,12 @@ export function AddonsShowcase({ addons, isLoggedIn }: AddonsShowcaseProps) {
     }
 
     const opts = getAddonOptions(addon)
-    // Find first available option as default selection
     const firstAvailable = opts.find((o) => o.is_available !== false)
     setSelectedOptionId(firstAvailable ? firstAvailable.id : null)
+    setOptionError(null)
     setActiveAddonWithOptions(addon)
   }
 
-  // Handle confirming flavor and adding to cart
   const handleConfirmOptionAdd = () => {
     if (!activeAddonWithOptions) return
     if (!isLoggedIn) {
@@ -124,7 +119,11 @@ export function AddonsShowcase({ addons, isLoggedIn }: AddonsShowcaseProps) {
     const chosenOpt = opts.find((o) => o.id === selectedOptionId)
 
     if (!chosenOpt || chosenOpt.is_available === false) {
-      alert(isArabic ? 'يرجى اختيار نكهة متوفرة للطلب' : 'Please select an available flavor')
+      setOptionError(
+        isArabic
+          ? 'يرجى اختيار نكهة متوفرة قبل الإضافة للسلة.'
+          : 'Please select an available flavor before adding to cart.'
+      )
       return
     }
 
@@ -143,6 +142,7 @@ export function AddonsShowcase({ addons, isLoggedIn }: AddonsShowcaseProps) {
     const addedAddonId = activeAddonWithOptions.id
     setActiveAddonWithOptions(null)
     setSelectedOptionId(null)
+    setOptionError(null)
 
     setJustAddedId(addedAddonId)
     setTimeout(() => setJustAddedId(null), 1500)
@@ -152,25 +152,22 @@ export function AddonsShowcase({ addons, isLoggedIn }: AddonsShowcaseProps) {
     <div className="space-y-6">
       {/* Informative Banner */}
       <motion.div
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="bg-amber-50/80 border border-amber-200/80 rounded-3xl p-5 sm:p-6 flex items-start gap-4 shadow-sm"
+        initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 16 }}
+        animate={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
+        transition={{ duration: 0.5, ease: BASE_EASE }}
+        className="bg-[#181818] border border-white/10 rounded-2xl p-4 sm:p-6 flex items-start gap-4"
       >
-        <div className="w-10 h-10 rounded-2xl bg-ninja-yellow/20 flex items-center justify-center shrink-0 text-ninja-dark">
-          <Sparkles size={22} className="text-amber-600" />
+        <div className="w-10 h-10 rounded-xl bg-[#272727] border border-white/10 flex items-center justify-center shrink-0 text-ninja-yellow">
+          <Sparkle size={20} weight="fill" />
         </div>
         <div>
-          <h3 className="text-base sm:text-lg font-black text-ninja-dark leading-tight">
-            {t.addonsShowcaseTitle}
-          </h3>
-          <p className="text-xs sm:text-sm text-gray-600 mt-1 leading-relaxed">
-            {t.addonsShowcaseSubtitle}
-          </p>
+          <h3 className="title-2 text-white">{t.addonsShowcaseTitle}</h3>
+          <p className="body-6 text-white/65 mt-1">{t.addonsShowcaseSubtitle}</p>
         </div>
       </motion.div>
 
-      {/* Grid of Standalone Items (Sides, Drinks, Sauces ONLY - No Sandwich Toppings) */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 sm:gap-5">
+      {/* Grid of Standalone Items */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
         {standaloneAddons.map((addon) => {
           const emoji =
             ADDON_EMOJIS[addon.name_ar] ||
@@ -185,146 +182,145 @@ export function AddonsShowcase({ addons, isLoggedIn }: AddonsShowcaseProps) {
           const isAdded = justAddedId === addon.id
 
           return (
-            <motion.div
+            <article
               key={addon.id}
-              whileHover={{ y: isAvailable ? -2 : 0 }}
-              className={`bg-white rounded-3xl p-4 sm:p-5 border shadow-card flex flex-col justify-between transition-all ${
+              className={`bg-[#181818] rounded-2xl p-4 border flex flex-col justify-between transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                 isAvailable
-                  ? 'border-gray-150 hover:shadow-ninja-lg'
-                  : 'border-red-200 bg-red-50/20 opacity-70'
+                  ? 'border-white/10 hover:border-white/25'
+                  : 'border-white/10 opacity-60'
               }`}
             >
               <div>
-                {/* Top Row: Emoji & Status Badge */}
-                <div className="flex items-start justify-between gap-1 mb-2.5">
-                  <span className="text-4xl select-none filter drop-shadow-xs" role="img" aria-label={name}>
+                <div className="flex items-start justify-between gap-2 mb-3">
+                  <span className="text-4xl select-none" role="img" aria-label={name}>
                     {emoji}
                   </span>
                   {!isAvailable ? (
-                    <span className="text-[10px] text-red-600 font-bold bg-red-100 px-2 py-0.5 rounded-full">
+                    <span className="caption-4 text-red-300 bg-red-500/15 border border-red-500/30 px-2 py-0.5 rounded-full">
                       {isArabic ? 'غير متوفر' : 'Out of stock'}
                     </span>
                   ) : hasOptions ? (
-                    <span className="text-[10px] text-amber-700 font-bold bg-amber-100 px-2 py-0.5 rounded-full">
+                    <span className="caption-4 text-ninja-yellow bg-ninja-yellow/10 border border-ninja-yellow/30 px-2 py-0.5 rounded-full">
                       {isArabic ? 'متعدد النكهات' : 'Multiple Flavors'}
                     </span>
                   ) : (
-                    <span className="text-[10px] text-emerald-700 font-bold bg-emerald-100 px-2 py-0.5 rounded-full">
+                    <span className="caption-4 text-emerald-300 bg-emerald-500/15 border border-emerald-500/30 px-2 py-0.5 rounded-full">
                       {isArabic ? 'طلب مباشر' : 'Direct Order'}
                     </span>
                   )}
                 </div>
 
-                {/* Names */}
-                <h4 className="font-black text-base text-ninja-dark leading-snug">
-                  {name}
-                </h4>
+                <h4 className="title-3 text-white">{name}</h4>
                 {secondaryName && (
-                  <span className="text-xs text-gray-400 block font-medium mt-0.5">
+                  <span className="caption-5 text-white/45 block mt-0.5">
                     {secondaryName}
                   </span>
                 )}
 
-
                 {hasOptions && isAvailable && (
-                  <p className="text-[11px] text-amber-600 font-semibold mt-2 leading-relaxed">
+                  <p className="caption-4 text-ninja-yellow/90 mt-2">
                     {isArabic
-                      ? `متاح بـ ${optionsList.filter((o) => o.is_available !== false).length} نكهات/أنواع مختلفة`
+                      ? `متاح بـ ${optionsList.filter((o) => o.is_available !== false).length} نكهات`
                       : `Available in ${optionsList.filter((o) => o.is_available !== false).length} flavors`}
                   </p>
                 )}
               </div>
 
-              {/* Bottom: Price + Action Button */}
-              <div className="mt-4 pt-3 border-t border-gray-100 flex flex-col gap-2.5">
+              <div className="mt-4 pt-3 border-t border-white/10 flex flex-col gap-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs text-gray-400 font-semibold">{t.priceLabel}</span>
-                  <span className="text-lg font-black text-ninja-red">
-                    {addon.price} {t.currency}
+                  <span className="caption-4 text-white/50">{t.priceLabel}</span>
+                  <span className="title-2 text-white">
+                    {addon.price}{' '}
+                    <span className="caption-3 text-ninja-yellow">{t.currency}</span>
                   </span>
                 </div>
 
-                {/* Order Button */}
                 {!isAvailable ? (
                   <button
                     disabled
-                    className="w-full py-2 px-3 rounded-xl text-xs font-bold bg-gray-100 text-gray-400 cursor-not-allowed"
+                    className="button-sm w-full py-2 px-3 rounded-xl bg-[#272727] text-white/40 cursor-not-allowed"
                   >
                     {isArabic ? 'غير متوفر حالياً' : 'Currently Unavailable'}
                   </button>
                 ) : hasOptions ? (
-                  <button
+                  <Button
                     type="button"
+                    size="sm"
                     onClick={() => handleOpenOptionModal(addon)}
-                    className="btn-primary py-2 px-3 text-xs font-bold flex items-center justify-center gap-1.5 shadow-ninja cursor-pointer"
+                    className="w-full"
                   >
-                    <Plus size={14} />
-                    <span>{isArabic ? 'اختر النكهة وأضف للسلة' : 'Choose Flavor & Add'}</span>
-                  </button>
+                    <Plus size={14} weight="bold" />
+                    <span>{isArabic ? 'اختر النكهة' : 'Choose Flavor'}</span>
+                  </Button>
                 ) : (
-                  <button
+                  <Button
                     type="button"
+                    size="sm"
+                    variant={isAdded ? 'secondary' : 'primary'}
                     onClick={() => handleDirectAdd(addon)}
-                    className={`w-full py-2 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 shadow-xs cursor-pointer ${
-                      isAdded
-                        ? 'bg-green-600 text-white'
-                        : 'bg-ninja-red hover:bg-ninja-red/90 text-white'
-                    }`}
+                    className="w-full"
                   >
                     {isAdded ? (
                       <>
-                        <Check size={14} strokeWidth={3} />
+                        <Check size={14} weight="bold" />
                         <span>{t.addedToCart}</span>
                       </>
                     ) : (
                       <>
-                        <Plus size={14} />
+                        <Plus size={14} weight="bold" />
                         <span>{t.addToCart}</span>
                       </>
                     )}
-                  </button>
+                  </Button>
                 )}
               </div>
-            </motion.div>
+            </article>
           )
         })}
       </div>
 
-      {/* ── Flavor / Variant Selection Modal ─────────────────────────────────── */}
+      {/* Flavor / Variant Selection Modal */}
       {activeAddonWithOptions && (
         <Modal
           isOpen={true}
           onClose={() => {
             setActiveAddonWithOptions(null)
             setSelectedOptionId(null)
+            setOptionError(null)
           }}
           title={
             isArabic
-              ? `${activeAddonWithOptions.name_ar} — اختر النوع المفضّل`
-              : `${activeAddonWithOptions.name_en} — Choose Your Flavor`
+              ? `${activeAddonWithOptions.name_ar} · اختر النوع المفضل`
+              : `${activeAddonWithOptions.name_en} · Choose Your Flavor`
           }
         >
           <div className="space-y-4 py-2">
-            <div className="flex items-center justify-between bg-amber-50/70 p-3 rounded-2xl border border-amber-200/80">
+            <div className="flex items-center justify-between bg-gray-50 p-3 rounded-xl border border-gray-200">
               <div className="flex items-center gap-2">
                 <span className="text-2xl select-none">
                   {ADDON_EMOJIS[activeAddonWithOptions.name_ar] || '🥫'}
                 </span>
                 <div>
-                  <h4 className="text-sm font-black text-ninja-dark leading-tight">
+                  <h4 className="title-4 text-ninja-dark">
                     {isArabic ? activeAddonWithOptions.name_ar : activeAddonWithOptions.name_en}
                   </h4>
-                  <p className="text-[11px] text-gray-500">
-                    {t.selectFlavorNotice}
-                  </p>
+                  <p className="caption-5 text-gray-500">{t.selectFlavorNotice}</p>
                 </div>
               </div>
-              <span className="text-base font-black text-ninja-red shrink-0">
+              <span className="title-3 text-ninja-red shrink-0">
                 {activeAddonWithOptions.price} {t.currency}
               </span>
             </div>
 
-            {/* Options Selection List */}
+            {optionError && (
+              <div
+                role="alert"
+                className="caption-4 bg-red-50 border border-red-200 text-red-700 px-3 py-2 rounded-lg"
+              >
+                {optionError}
+              </div>
+            )}
+
             <div className="space-y-2 max-h-64 overflow-y-auto scrollbar-ninja pe-1">
               {getAddonOptions(activeAddonWithOptions).map((option) => {
                 const isAvail = option.is_available !== false
@@ -338,14 +334,17 @@ export function AddonsShowcase({ addons, isLoggedIn }: AddonsShowcaseProps) {
                     type="button"
                     disabled={!isAvail}
                     onClick={() => {
-                      if (isAvail) setSelectedOptionId(option.id)
+                      if (isAvail) {
+                        setSelectedOptionId(option.id)
+                        setOptionError(null)
+                      }
                     }}
-                    className={`w-full p-3 rounded-2xl border text-start flex items-center justify-between transition-all ${
+                    className={`w-full p-3 rounded-xl border text-start flex items-center justify-between transition-colors duration-300 ${
                       !isAvail
                         ? 'opacity-40 bg-gray-100 border-gray-200 cursor-not-allowed select-none'
                         : isSelected
-                        ? 'border-ninja-red bg-red-50/50 shadow-sm cursor-pointer'
-                        : 'border-gray-200 hover:border-gray-300 hover:bg-gray-50/80 cursor-pointer'
+                          ? 'border-ninja-red bg-red-50/50 cursor-pointer'
+                          : 'border-gray-200 hover:border-gray-300 hover:bg-gray-50 cursor-pointer'
                     }`}
                   >
                     <div className="flex items-center gap-3">
@@ -354,27 +353,23 @@ export function AddonsShowcase({ addons, isLoggedIn }: AddonsShowcaseProps) {
                           !isAvail
                             ? 'border-gray-300 bg-gray-200'
                             : isSelected
-                            ? 'border-ninja-red bg-ninja-red text-white'
-                            : 'border-gray-300 bg-white'
+                              ? 'border-ninja-red bg-ninja-red text-white'
+                              : 'border-gray-300 bg-white'
                         }`}
                       >
                         {isSelected && <div className="w-2 h-2 rounded-full bg-white" />}
                       </div>
 
                       <div>
-                        <div className="text-sm font-extrabold text-ninja-dark leading-snug">
-                          {optName}
-                        </div>
+                        <div className="body-4 text-ninja-dark">{optName}</div>
                         {optSecondary && (
-                          <div className="text-[11px] text-gray-400 font-medium">
-                            {optSecondary}
-                          </div>
+                          <div className="caption-5 text-gray-500">{optSecondary}</div>
                         )}
                       </div>
                     </div>
 
                     {!isAvail && (
-                      <span className="text-[10px] font-bold text-red-600 bg-red-100/90 px-2 py-0.5 rounded-full">
+                      <span className="caption-4 text-red-600 bg-red-100 px-2 py-0.5 rounded-full">
                         {isArabic ? 'غير متوفر' : 'Unavailable'}
                       </span>
                     )}
@@ -383,14 +378,15 @@ export function AddonsShowcase({ addons, isLoggedIn }: AddonsShowcaseProps) {
               })}
             </div>
 
-            {/* Modal Actions */}
-            <div className="pt-3 border-t border-gray-150 flex items-center justify-end gap-2.5">
+            <div className="pt-3 border-t border-gray-200 flex items-center justify-end gap-2">
               <Button
-                variant="outline"
+                variant="ghost"
                 size="sm"
+                className="text-gray-700 hover:text-gray-900 hover:bg-gray-100"
                 onClick={() => {
                   setActiveAddonWithOptions(null)
                   setSelectedOptionId(null)
+                  setOptionError(null)
                 }}
               >
                 {t.close}
@@ -400,9 +396,8 @@ export function AddonsShowcase({ addons, isLoggedIn }: AddonsShowcaseProps) {
                 size="sm"
                 disabled={!selectedOptionId}
                 onClick={handleConfirmOptionAdd}
-                className="flex items-center gap-1.5"
               >
-                <ShoppingBag size={15} />
+                <ShoppingBag size={15} weight="bold" />
                 <span>{t.addToCartWithOption}</span>
               </Button>
             </div>
@@ -410,23 +405,24 @@ export function AddonsShowcase({ addons, isLoggedIn }: AddonsShowcaseProps) {
         </Modal>
       )}
 
-      {/* ── Auth Required Modal ──────────────────────────────────────────────── */}
+      {/* Auth Required Modal */}
       {showAuthModal && (
         <Modal
           isOpen={true}
           onClose={() => setShowAuthModal(false)}
-          title={isArabic ? 'تسجيل الدخول مطلوب' : 'Login Required'}
+          title={isArabic ? 'تسجيل الدخول مطلوب' : 'Sign in required'}
         >
           <div className="text-center py-4 space-y-4">
-            <p className="text-gray-600 text-sm">
+            <p className="body-6 text-gray-600">
               {isArabic
                 ? 'يرجى تسجيل الدخول أو إنشاء حساب جديد لتتمكن من إضافة الأصناف إلى السلة ومتابعة الطلب.'
-                : 'Please login or create an account to add items to your cart and place orders.'}
+                : 'Please sign in or create an account to add items to your cart and place orders.'}
             </p>
             <div className="flex gap-3 justify-center pt-2">
               <Button
-                variant="outline"
+                variant="ghost"
                 size="sm"
+                className="text-gray-700 hover:bg-gray-100"
                 onClick={() => setShowAuthModal(false)}
               >
                 {isArabic ? 'إلغاء' : 'Cancel'}
@@ -436,7 +432,7 @@ export function AddonsShowcase({ addons, isLoggedIn }: AddonsShowcaseProps) {
                 size="sm"
                 onClick={() => router.push('/login')}
               >
-                {isArabic ? 'تسجيل الدخول الآن 🚀' : 'Login Now 🚀'}
+                {t.login}
               </Button>
             </div>
           </div>

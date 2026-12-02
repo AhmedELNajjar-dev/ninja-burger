@@ -1,15 +1,7 @@
 import type { Metadata, Viewport } from 'next'
-import { Cairo } from 'next/font/google'
 import './globals.css'
 import { Analytics } from '@vercel/analytics/next'
 import { LanguageProvider } from '@/components/LanguageProvider'
-
-const cairo = Cairo({
-  subsets: ['arabic', 'latin'],
-  weight: ['400', '500', '600', '700', '800', '900'],
-  variable: '--font-cairo',
-  display: 'swap',
-})
 
 export const metadata: Metadata = {
   title: {
@@ -40,7 +32,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#CC1F1A',
+  themeColor: '#000000',
 }
 
 export default function RootLayout({
@@ -49,8 +41,16 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="ar" dir="rtl" className={cairo.variable}>
-      <body className="min-h-screen bg-white font-sans">
+    <html lang="ar" dir="rtl">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap"
+        />
+      </head>
+      <body className="min-h-screen bg-[#000000] text-white font-sans antialiased">
         <a href="#main-content" className="skip-link">
           انتقل إلى المحتوى الرئيسي
         </a>

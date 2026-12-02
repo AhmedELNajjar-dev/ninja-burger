@@ -20,9 +20,22 @@ const config: Config = {
           'dark-2': '#2D2D2D',
           gray: '#F8F8F8',
         },
+        surface: {
+          0: '#000000',
+          1: '#131209',
+          2: '#181818',
+          3: '#1F1F1F',
+          4: '#272727',
+          5: '#313131',
+        },
       },
       fontFamily: {
-        sans: ['var(--font-cairo)', 'Cairo', 'Tajawal', 'sans-serif'],
+        sans: ['var(--font-cairo)', 'var(--font-manrope)', 'Cairo', 'Tajawal', 'sans-serif'],
+        latin: ['var(--font-manrope)', 'Manrope', 'sans-serif'],
+        arabic: ['var(--font-cairo)', 'Cairo', 'Tajawal', 'sans-serif'],
+      },
+      transitionTimingFunction: {
+        weighted: 'cubic-bezier(0.22, 1, 0.36, 1)',
       },
       boxShadow: {
         'ninja': '0 4px 24px rgba(204, 31, 26, 0.2)',

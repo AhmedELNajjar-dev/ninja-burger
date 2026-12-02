@@ -4,14 +4,19 @@ import React from 'react'
 import { useTranslation } from '@/lib/useTranslation'
 
 export function MenuSectionHeader() {
-  const { t } = useTranslation()
+  const { t, isArabic } = useTranslation()
 
   return (
-    <div className="flex items-center gap-3 mb-6">
-      <h2 className="text-3xl font-extrabold text-ninja-dark">
-        🍔 {t.menuTitle}
-      </h2>
-      <div className="flex-1 h-0.5 bg-gradient-to-l from-transparent via-ninja-red/30 to-transparent" />
+    <div className="flex flex-col gap-2 mb-6 max-w-[680px]">
+      <span className="caption-3 uppercase tracking-wider text-ninja-yellow">
+        {isArabic ? 'المنيو المباشر' : 'Live menu'}
+      </span>
+      <h2 className="heading-3 text-white">{t.menuTitle}</h2>
+      <p className="body-6 text-white/65">
+        {isArabic
+          ? 'اختر القسم، حدد الحجم، وأضف الإضافات التي تناسبك.'
+          : 'Select a category, pick your patty size, and customize toppings.'}
+      </p>
     </div>
   )
 }

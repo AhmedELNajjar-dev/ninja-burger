@@ -4,6 +4,9 @@ import { CartDrawer } from '@/components/cart/CartDrawer'
 import { CheckoutModal } from '@/components/cart/CheckoutModal'
 import { Footer } from '@/components/Footer'
 import HomeHero from '@/components/HomeHero'
+import { HowItWorksSection } from '@/components/landing/HowItWorksSection'
+import { TaglineRevealSection } from '@/components/landing/TaglineRevealSection'
+import { ConversionSections } from '@/components/landing/ConversionSections'
 import { MenuSectionHeader } from '@/components/menu/MenuSectionHeader'
 import { getCachedMenuData } from '@/lib/menuCache'
 import type { Category, MenuItem, Addon, Profile } from '@/types'
@@ -45,16 +48,19 @@ export default async function HomePage({
     ''
 
   return (
-    <div className="min-h-screen bg-ninja-gray">
+    <div className="min-h-screen bg-[#000000] text-white">
       <Navbar profile={profile} />
 
       {/* Hero Section */}
       <HomeHero />
 
+      {/* Problem to Solution & How It Works */}
+      <HowItWorksSection />
+
       {/* Menu Section */}
       <section
         id="menu"
-        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8"
+        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 border-t border-white/10"
       >
         <MenuSectionHeader />
 
@@ -67,6 +73,12 @@ export default async function HomePage({
           isLoggedIn={!!user}
         />
       </section>
+
+      {/* Mandatory Tagline Reveal Section (B11) */}
+      <TaglineRevealSection />
+
+      {/* Guarantees, Social Proof, FAQ & Final CTA */}
+      <ConversionSections />
 
       {/* Cart Drawer (client) */}
       <CartDrawer />

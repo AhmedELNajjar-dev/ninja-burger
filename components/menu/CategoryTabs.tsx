@@ -26,10 +26,10 @@ export function CategoryTabs({ categories, activeId, onSelect }: CategoryTabsPro
               type="button"
               onClick={() => onSelect(category.id)}
               className={cn(
-                'relative px-4 sm:px-6 py-2 sm:py-2.5 rounded-full font-bold text-xs sm:text-sm transition-all whitespace-nowrap overflow-hidden border-2 shadow-sm cursor-pointer',
+                'button-sm relative px-4 py-2 rounded-xl whitespace-nowrap border transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-ninja-yellow',
                 isActive
-                  ? 'border-ninja-red text-white bg-ninja-red shadow-ninja'
-                  : 'border-gray-200 bg-white text-gray-700 hover:border-ninja-red hover:text-ninja-red'
+                  ? 'border-ninja-red text-white bg-ninja-red'
+                  : 'border-white/10 bg-[#181818] text-white/75 hover:border-white/25 hover:text-white'
               )}
             >
               {label}

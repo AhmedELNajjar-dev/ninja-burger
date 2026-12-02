@@ -1,8 +1,8 @@
 'use client';
 
 import React from 'react';
-import { motion, HTMLMotionProps } from 'framer-motion';
-import { Loader2 } from 'lucide-react';
+import { motion, HTMLMotionProps, useReducedMotion } from 'framer-motion';
+import { CircleNotch } from '@phosphor-icons/react';
 import { cn } from './cn';
 
 type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger';
@@ -24,30 +24,34 @@ export function Button({
   disabled,
   ...props
 }: ButtonProps) {
-  const baseStyles = 'inline-flex items-center justify-center rounded-xl font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none';
-  
+  const shouldReduceMotion = useReducedMotion();
+
+  const baseStyles =
+    'inline-flex items-center justify-center gap-2 rounded-xl transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] focus:outline-none focus-visible:ring-2 focus-visible:ring-ninja-yellow focus-visible:ring-offset-2 focus-visible:ring-offset-[#000000] disabled:opacity-50 disabled:pointer-events-none cursor-pointer';
+
   const variants: Record<ButtonVariant, string> = {
-    primary: 'bg-ninja-red text-white hover:bg-red-700 focus:ring-ninja-red',
-    secondary: 'bg-ninja-yellow text-white hover:bg-yellow-600 focus:ring-ninja-yellow',
-    outline: 'border-2 border-gray-200 text-gray-800 hover:border-ninja-red hover:text-ninja-red focus:ring-ninja-red bg-transparent',
-    ghost: 'text-gray-600 hover:bg-gray-100 focus:ring-gray-200',
-    danger: 'bg-red-100 text-red-600 hover:bg-red-200 focus:ring-red-500',
+    primary: 'bg-ninja-red text-white hover:bg-ninja-red-dark',
+    secondary: 'bg-ninja-yellow text-[#000000] hover:bg-ninja-yellow-light',
+    outline: 'border border-white/15 text-white hover:border-white/40 hover:bg-white/5 bg-transparent',
+    ghost: 'text-white/80 hover:text-white hover:bg-white/10',
+    danger: 'bg-red-500/15 text-red-300 border border-red-500/30 hover:bg-red-500/25',
   };
 
+  // B2 spacing: main button 8px vertical (py-2), 12px horizontal (px-3)
   const sizes: Record<ButtonSize, string> = {
-    sm: 'h-9 px-4 text-sm',
-    md: 'h-11 px-6 text-base',
-    lg: 'h-14 px-8 text-lg',
+    sm: 'button-sm py-1.5 px-3',
+    md: 'button-md py-2 px-3',
+    lg: 'button-lg py-3 px-4',
   };
 
   return (
     <motion.button
-      whileTap={!disabled && !isLoading ? { scale: 0.95 } : undefined}
+      whileTap={!disabled && !isLoading && !shouldReduceMotion ? { scale: 0.98 } : undefined}
       className={cn(baseStyles, variants[variant], sizes[size], className)}
       disabled={disabled || isLoading}
       {...props}
     >
-      {isLoading && <Loader2 className="w-5 h-5 ml-2 animate-spin" />}
+      {isLoading && <CircleNotch size={18} weight="bold" className="animate-spin shrink-0" />}
       {children}
     </motion.button>
   );
