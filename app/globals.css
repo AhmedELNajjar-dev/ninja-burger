@@ -56,11 +56,11 @@
 
 @layer components {
   .heading-1 {
-    @apply text-4xl sm:text-6xl font-semibold leading-none tracking-tight;
+    @apply text-4xl sm:text-6xl font-semibold leading-tight sm:leading-[1.15] tracking-tight;
     text-wrap: balance;
   }
   .heading-2 {
-    @apply text-3xl sm:text-5xl font-semibold leading-none tracking-tight;
+    @apply text-3xl sm:text-5xl font-semibold leading-tight tracking-tight;
     text-wrap: balance;
   }
   .heading-3 {

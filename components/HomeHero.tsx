@@ -36,7 +36,7 @@ export default function HomeHero() {
 
             {/* Hero Heading: max-w-[680px], text-only gradient, meaningful line breaks */}
             <h1
-              className={`heading-1 max-w-[680px] bg-clip-text text-transparent ${
+              className={`heading-1 max-w-[680px] pb-2 bg-clip-text text-transparent ${
                 isArabic
                   ? 'bg-gradient-to-l from-ninja-dark to-gray-600 dark:from-[#FFFFFF] dark:to-[#9B9B9B]'
                   : 'bg-gradient-to-r from-ninja-dark to-gray-600 dark:from-[#FFFFFF] dark:to-[#9B9B9B]'
