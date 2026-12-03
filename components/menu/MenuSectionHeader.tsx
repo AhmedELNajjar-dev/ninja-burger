@@ -8,7 +8,7 @@ export function MenuSectionHeader() {
 
   return (
     <div className="flex flex-col gap-2 mb-6 max-w-[680px]">
-      <span className="caption-3 uppercase tracking-wider text-ninja-red dark:text-ninja-yellow">
+      <span className="caption-3 uppercase tracking-wider text-ninja-red bg-ninja-red/10 border border-ninja-red/20 px-3 py-1 rounded-full w-fit">
         {isArabic ? 'المنيو المباشر' : 'Live menu'}
       </span>
       <h2 className="heading-3 text-ninja-dark dark:text-white">{t.menuTitle}</h2>

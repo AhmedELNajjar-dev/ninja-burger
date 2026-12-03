@@ -84,8 +84,8 @@ export function Navbar({ profile }: NavbarProps = {}) {
           className={cn(
             'pointer-events-auto flex items-center justify-between gap-3 sm:gap-6 px-3 sm:px-4 py-2 rounded-2xl border backdrop-blur-xl transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] max-w-full',
             isScrolled
-              ? 'bg-white/90 dark:bg-[#181818]/90 border-gray-200 dark:border-white/15 shadow-lg'
-              : 'bg-white/80 dark:bg-[#181818]/75 border-gray-200/80 dark:border-white/10 shadow-sm dark:shadow-none'
+              ? 'bg-white/95 dark:bg-[#181818]/95 border-ninja-red/25 dark:border-ninja-red/30 shadow-lg'
+              : 'bg-white/85 dark:bg-[#181818]/80 border-ninja-red/15 dark:border-white/10 shadow-sm dark:shadow-none'
           )}
         >
           {/* Brand */}
@@ -111,8 +111,8 @@ export function Navbar({ profile }: NavbarProps = {}) {
                 className={cn(
                   'title-4 px-3 py-2 rounded-lg transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] flex items-center gap-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-ninja-yellow',
                   link.active
-                    ? 'bg-gray-100 dark:bg-[#272727] text-ninja-dark dark:text-white'
-                    : 'text-gray-600 dark:text-white/70 hover:text-ninja-dark dark:hover:text-white hover:bg-gray-100/70 dark:hover:bg-white/5',
+                    ? 'bg-ninja-red text-white shadow-sm'
+                    : 'text-gray-600 dark:text-white/70 hover:text-ninja-red dark:hover:text-white hover:bg-ninja-red/5 dark:hover:bg-white/5',
                   link.isAdmin && 'text-ninja-red dark:text-ninja-yellow'
                 )}
               >

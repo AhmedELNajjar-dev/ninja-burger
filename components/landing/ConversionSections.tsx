@@ -143,9 +143,9 @@ export function ConversionSections() {
             return (
               <div
                 key={item.title}
-                className="bg-white dark:bg-[#181818] border border-gray-200 dark:border-white/10 shadow-card dark:shadow-none rounded-2xl p-6 flex flex-col gap-3"
+                className="bg-white dark:bg-[#181818] border border-gray-200 dark:border-white/10 hover:border-ninja-red/40 dark:hover:border-ninja-red/40 shadow-card dark:shadow-none rounded-2xl p-6 flex flex-col gap-3 transition-colors duration-300"
               >
-                <div className="w-10 h-10 rounded-lg bg-gray-50 dark:bg-[#272727] border border-gray-200 dark:border-white/10 flex items-center justify-center text-ninja-red dark:text-ninja-yellow">
+                <div className="w-10 h-10 rounded-lg bg-ninja-red/10 dark:bg-ninja-red/20 border border-ninja-red/20 dark:border-ninja-red/30 flex items-center justify-center text-ninja-red dark:text-ninja-yellow">
                   <Icon size={20} weight="bold" />
                 </div>
                 <h3 className="title-2 text-ninja-dark dark:text-white">{item.title}</h3>
@@ -248,16 +248,16 @@ export function ConversionSections() {
       {/* Final CTA (A2: identical to top primary CTA) */}
       <section
         aria-label={isArabic ? 'ابدأ طلبك' : 'Final call to action'}
-        className="py-16 sm:py-24 border-t border-gray-200 dark:border-white/10 bg-surface-0"
+        className="py-16 sm:py-20 border-t border-ninja-red/20 bg-gradient-to-br from-ninja-red to-ninja-red-dark text-white"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-start gap-6">
           <div className="max-w-[680px] space-y-3">
-            <h2 className="heading-2 text-ninja-dark dark:text-white">
+            <h2 className="heading-2 text-white">
               {isArabic
                 ? 'جاهز لأقوى سماش برجر في المعادي؟'
                 : 'Ready for fresh smash burgers in Maadi?'}
             </h2>
-            <p className="body-3 text-gray-600 dark:text-white/70">
+            <p className="body-3 text-white/85">
               {isArabic
                 ? 'تصفح القائمة الآن، خصص ساندوتشك، واستلم طلبك ساخناً في دقائق.'
                 : 'Browse the live menu, customize your burger, and get it hot to your door.'}
@@ -265,7 +265,7 @@ export function ConversionSections() {
           </div>
           <a
             href="#menu"
-            className="button-md inline-flex items-center gap-2 bg-ninja-red hover:bg-ninja-red-dark active:scale-[0.98] text-white px-4 py-3 rounded-xl transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] focus:outline-none focus-visible:ring-2 focus-visible:ring-ninja-yellow focus-visible:ring-offset-2 focus-visible:ring-offset-surface-0"
+            className="button-md inline-flex items-center gap-2 bg-white hover:bg-gray-100 active:scale-[0.98] text-ninja-red font-bold px-5 py-3 rounded-xl shadow-lg transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] focus:outline-none focus-visible:ring-2 focus-visible:ring-ninja-yellow focus-visible:ring-offset-2 focus-visible:ring-offset-ninja-red"
           >
             <span>{t.orderNow}</span>
             <ArrowUp size={18} weight="bold" />

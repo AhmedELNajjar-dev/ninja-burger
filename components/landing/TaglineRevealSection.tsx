@@ -82,10 +82,11 @@ export function TaglineRevealSection() {
     <section
       ref={sectionRef}
       aria-label={isArabic ? 'رسالتنا' : 'Our Craft'}
-      className="bg-amber-50/60 dark:bg-[#131209] py-20 sm:py-24 border-y border-gray-200 dark:border-white/10 transition-colors duration-200"
+      className="bg-gradient-to-br from-red-50 via-amber-50/40 to-white dark:from-[#1C0606] dark:via-[#131209] dark:to-[#000000] py-20 sm:py-24 border-y border-ninja-red/20 transition-colors duration-200"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-[680px]">
+          <div className="w-12 h-1.5 rounded-full bg-ninja-red mb-6" aria-hidden="true" />
           <p className="heading-3 text-ninja-dark dark:text-white leading-snug">
             {allWords.map((item, idx) => {
               const isRevealed = shouldReduceMotion || idx < activeWordCount

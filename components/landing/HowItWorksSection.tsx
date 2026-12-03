@@ -67,7 +67,7 @@ export function HowItWorksSection() {
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.7, ease: BASE_EASE }}
         >
-          <span className="caption-3 uppercase tracking-wider text-ninja-red dark:text-ninja-yellow block">
+          <span className="caption-3 uppercase tracking-wider text-ninja-red bg-ninja-red/10 border border-ninja-red/20 px-3 py-1 rounded-full inline-block">
             {isArabic ? 'ليه نينجا برجر' : 'Why Ninja Burger'}
           </span>
           <h2 className="heading-3 text-ninja-dark dark:text-white">
@@ -97,14 +97,14 @@ export function HowItWorksSection() {
                   delay: shouldReduceMotion ? 0 : idx * 0.08,
                   ease: BASE_EASE,
                 }}
-                className="bg-white dark:bg-[#181818] border border-gray-200 dark:border-white/10 shadow-card dark:shadow-none rounded-2xl p-2 flex flex-col"
+                className="bg-white dark:bg-[#181818] border border-gray-200 dark:border-white/10 hover:border-ninja-red/40 dark:hover:border-ninja-red/40 shadow-card dark:shadow-none rounded-2xl p-2 flex flex-col transition-colors duration-300"
               >
                 <div className="bg-gray-50 dark:bg-[#1F1F1F] rounded-lg p-6 flex-1 flex flex-col gap-4">
                   <div className="flex items-center justify-between">
-                    <div className="w-10 h-10 rounded-lg bg-white dark:bg-[#272727] border border-gray-200 dark:border-white/10 flex items-center justify-center text-ninja-red dark:text-ninja-yellow">
+                    <div className="w-10 h-10 rounded-lg bg-ninja-red/10 dark:bg-ninja-red/20 border border-ninja-red/20 dark:border-ninja-red/30 flex items-center justify-center text-ninja-red dark:text-ninja-yellow">
                       <Icon size={20} weight="bold" />
                     </div>
-                    <span className="caption-3 text-gray-400 dark:text-white/40 font-mono">{step.number}</span>
+                    <span className="caption-3 text-ninja-red dark:text-ninja-yellow bg-ninja-red/10 dark:bg-ninja-red/15 px-2.5 py-0.5 rounded-full font-mono">{step.number}</span>
                   </div>
                   <h3 className="title-2 text-ninja-dark dark:text-white">{step.title}</h3>
                   <p className="body-6 text-gray-600 dark:text-white/65">{step.desc}</p>

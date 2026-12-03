@@ -15,7 +15,12 @@ export default function HomeHero() {
       aria-label={isArabic ? 'القسم الرئيسي' : 'Hero'}
       className="relative bg-surface-0 pt-28 pb-16 sm:pt-32 sm:pb-20 overflow-hidden transition-colors duration-200"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* Subtle Ninja Red ambient glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(204,31,26,0.12),transparent_55%)] dark:bg-[radial-gradient(ellipse_at_top_right,rgba(204,31,26,0.24),transparent_55%)]"
+      />
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           {/* Copy & Single Primary CTA (A2 + B5) */}
           <motion.div
@@ -25,7 +30,7 @@ export default function HomeHero() {
             transition={{ duration: 0.6, ease: BASE_EASE }}
           >
             {/* Proof / Context Pill */}
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white dark:bg-[#181818] border border-gray-200 dark:border-white/10 text-gray-700 dark:text-white/80 shadow-sm dark:shadow-none caption-4">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-ninja-red/10 dark:bg-ninja-red/20 border border-ninja-red/25 dark:border-ninja-red/35 text-ninja-red dark:text-ninja-yellow shadow-sm dark:shadow-none caption-4 font-semibold">
               <Flame size={16} weight="fill" className="text-ninja-red dark:text-ninja-yellow shrink-0" />
               <span>
                 {isArabic
@@ -34,25 +39,19 @@ export default function HomeHero() {
               </span>
             </div>
 
-            {/* Hero Heading: max-w-[680px], text-only gradient, meaningful line breaks */}
-            <h1
-              className={`heading-1 max-w-[680px] pb-2 bg-clip-text text-transparent ${
-                isArabic
-                  ? 'bg-gradient-to-l from-ninja-dark to-gray-600 dark:from-[#FFFFFF] dark:to-[#9B9B9B]'
-                  : 'bg-gradient-to-r from-ninja-dark to-gray-600 dark:from-[#FFFFFF] dark:to-[#9B9B9B]'
-              }`}
-            >
+            {/* Hero Heading: max-w-[680px], meaningful line breaks with Ninja Red highlight */}
+            <h1 className="heading-1 max-w-[680px] pb-2 text-ninja-dark dark:text-white">
               {isArabic ? (
                 <>
                   سماش برجر طازج
                   <br />
-                  يوصلك سخن في المعادي
+                  <span className="text-ninja-red">يوصلك سخن في المعادي</span>
                 </>
               ) : (
                 <>
                   Fresh charcoal smash burgers
                   <br />
-                  delivered hot in Maadi
+                  <span className="text-ninja-red">delivered hot in Maadi</span>
                 </>
               )}
             </h1>
@@ -109,9 +108,9 @@ export default function HomeHero() {
             animate={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.12, ease: BASE_EASE }}
           >
-            <div className="bg-white dark:bg-[#181818] border border-gray-200 dark:border-white/10 shadow-card dark:shadow-none rounded-2xl p-2">
-              <div className="bg-gray-50 dark:bg-[#1F1F1F] rounded-lg p-6 sm:p-8 flex flex-col items-center text-center gap-6">
-                <div className="w-28 h-28 sm:w-36 sm:h-36 rounded-2xl bg-white dark:bg-[#272727] border border-gray-200 dark:border-white/10 shadow-sm dark:shadow-none flex items-center justify-center select-none">
+            <div className="bg-white dark:bg-[#181818] border-2 border-ninja-red/25 dark:border-ninja-red/35 shadow-ninja dark:shadow-ninja rounded-2xl p-2">
+              <div className="bg-gradient-to-b from-red-50/70 to-gray-50 dark:from-ninja-red/10 dark:to-[#1F1F1F] rounded-lg p-6 sm:p-8 flex flex-col items-center text-center gap-6">
+                <div className="w-28 h-28 sm:w-36 sm:h-36 rounded-2xl bg-ninja-red/10 dark:bg-ninja-red/20 border border-ninja-red/25 dark:border-ninja-red/35 shadow-sm flex items-center justify-center select-none">
                   <span className="text-6xl sm:text-7xl" role="img" aria-label="Ninja Burger">
                     🍔
                   </span>

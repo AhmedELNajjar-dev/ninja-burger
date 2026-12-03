@@ -155,9 +155,9 @@ export function AddonsShowcase({ addons, isLoggedIn }: AddonsShowcaseProps) {
         initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 16 }}
         animate={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
         transition={{ duration: 0.5, ease: BASE_EASE }}
-        className="bg-white dark:bg-[#181818] border border-gray-200 dark:border-white/10 shadow-card dark:shadow-none rounded-2xl p-4 sm:p-6 flex items-start gap-4"
+        className="bg-ninja-red/5 dark:bg-ninja-red/10 border border-ninja-red/20 dark:border-ninja-red/30 shadow-card dark:shadow-none rounded-2xl p-4 sm:p-6 flex items-start gap-4"
       >
-        <div className="w-10 h-10 rounded-xl bg-gray-100 dark:bg-[#272727] border border-gray-200 dark:border-white/10 flex items-center justify-center shrink-0 text-ninja-red dark:text-ninja-yellow">
+        <div className="w-10 h-10 rounded-xl bg-ninja-red flex items-center justify-center shrink-0 text-white shadow-sm">
           <Sparkle size={20} weight="fill" />
         </div>
         <div>
@@ -186,7 +186,7 @@ export function AddonsShowcase({ addons, isLoggedIn }: AddonsShowcaseProps) {
               key={addon.id}
               className={`bg-white dark:bg-[#181818] rounded-2xl p-4 border shadow-card dark:shadow-none flex flex-col justify-between transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                 isAvailable
-                  ? 'border-gray-200 dark:border-white/10 hover:border-gray-300 dark:hover:border-white/25'
+                  ? 'border-gray-200 dark:border-white/10 hover:border-ninja-red/50 dark:hover:border-ninja-red/50'
                   : 'border-gray-200 dark:border-white/10 opacity-60'
               }`}
             >

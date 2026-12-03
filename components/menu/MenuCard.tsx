@@ -93,7 +93,7 @@ export function MenuCard({ item, addons, isLoggedIn }: MenuCardProps) {
         'bg-white dark:bg-[#181818] rounded-2xl border border-gray-200 dark:border-white/10 shadow-card dark:shadow-none p-2 flex flex-col h-full transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]',
         !item.is_available
           ? 'opacity-60 select-none'
-          : 'hover:border-gray-300 dark:hover:border-white/25'
+          : 'hover:border-ninja-red/50 dark:hover:border-ninja-red/50'
       )}
     >
       {/* Image Container (B3 nested radius: 16px outer - 8px padding = 8px inner rounded-lg) */}
@@ -116,7 +116,7 @@ export function MenuCard({ item, addons, isLoggedIn }: MenuCardProps) {
           </div>
         )}
 
-        <div className="caption-3 absolute top-3 end-3 bg-white/95 dark:bg-[#181818]/90 text-ninja-red dark:text-ninja-yellow border border-gray-200 dark:border-white/10 shadow-sm dark:shadow-none px-3 py-1 rounded-full">
+        <div className="caption-3 absolute top-3 end-3 bg-ninja-red text-white shadow-sm px-3 py-1 rounded-full">
           {t.freshDaily}
         </div>
       </div>
