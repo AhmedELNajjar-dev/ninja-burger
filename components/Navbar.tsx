@@ -79,10 +79,10 @@ export function Navbar({ profile }: NavbarProps = {}) {
 
   return (
     <>
-      <header className="fixed top-4 inset-x-0 z-50 px-3 pointer-events-none flex justify-center">
+      <header className="fixed top-4 inset-x-0 z-50 px-2.5 sm:px-3 pointer-events-none flex justify-center">
         <div
           className={cn(
-            'pointer-events-auto flex items-center justify-between gap-3 sm:gap-6 px-3 sm:px-4 py-2 rounded-2xl border backdrop-blur-xl transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] max-w-full',
+            'pointer-events-auto flex items-center justify-between gap-2 sm:gap-6 px-2.5 sm:px-4 py-2 rounded-2xl border backdrop-blur-xl transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] w-full md:w-auto max-w-full',
             isScrolled
               ? 'bg-white/95 dark:bg-[#181818]/95 border-ninja-red/25 dark:border-ninja-red/30 shadow-lg'
               : 'bg-white/85 dark:bg-[#181818]/80 border-ninja-red/15 dark:border-white/10 shadow-sm dark:shadow-none'
@@ -91,12 +91,12 @@ export function Navbar({ profile }: NavbarProps = {}) {
           {/* Brand */}
           <Link
             href="/"
-            className="flex items-center gap-2 shrink-0 rounded-lg px-2 py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-ninja-yellow"
+            className="flex items-center gap-1.5 sm:gap-2 min-w-0 rounded-lg px-1 sm:px-2 py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-ninja-yellow"
           >
-            <span className="text-xl leading-none select-none" aria-hidden="true">
+            <span className="text-lg sm:text-xl leading-none select-none shrink-0" aria-hidden="true">
               🥷
             </span>
-            <span className="title-3 font-bold tracking-tight text-ninja-dark dark:text-white">
+            <span className="text-sm sm:text-base font-bold tracking-tight truncate text-ninja-dark dark:text-white">
               NINJA <span className="text-ninja-red dark:text-ninja-yellow">BURGER</span>
             </span>
           </Link>
@@ -123,17 +123,18 @@ export function Navbar({ profile }: NavbarProps = {}) {
           </nav>
 
           {/* Actions */}
-          <div className="flex items-center gap-2 shrink-0">
-            <ThemeToggle />
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <ThemeToggle className="p-1.5 sm:px-2.5 sm:py-2" />
 
             <button
               type="button"
               onClick={toggleLanguage}
-              className="button-xsm flex items-center gap-1.5 px-3 py-2 rounded-lg bg-gray-100 hover:bg-gray-200 dark:bg-[#272727] dark:hover:bg-[#313131] active:scale-[0.98] text-ninja-dark dark:text-white border border-gray-200 dark:border-white/10 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-ninja-yellow"
+              className="button-xsm flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1.5 sm:py-2 rounded-lg bg-gray-100 hover:bg-gray-200 dark:bg-[#272727] dark:hover:bg-[#313131] active:scale-[0.98] text-ninja-dark dark:text-white border border-gray-200 dark:border-white/10 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-ninja-yellow"
               title={isArabic ? 'Switch language to English' : 'التحويل إلى اللغة العربية'}
             >
-              <Globe size={16} weight="bold" className="text-ninja-red dark:text-ninja-yellow" />
-              <span>{t.langButtonText}</span>
+              <Globe size={16} weight="bold" className="text-ninja-red dark:text-ninja-yellow shrink-0" />
+              <span className="hidden sm:inline">{t.langButtonText}</span>
+              <span className="sm:hidden">{isArabic ? 'EN' : 'ع'}</span>
             </button>
 
             <button
@@ -141,9 +142,9 @@ export function Navbar({ profile }: NavbarProps = {}) {
               onClick={() => useCartStore.setState({ isCartOpen: true })}
               aria-label={t.cart}
               title={t.cart}
-              className="relative p-2 rounded-lg bg-gray-100 hover:bg-gray-200 dark:bg-[#272727] dark:hover:bg-[#313131] active:scale-[0.98] text-ninja-dark dark:text-white border border-gray-200 dark:border-white/10 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-ninja-yellow"
+              className="relative p-1.5 sm:p-2 rounded-lg bg-gray-100 hover:bg-gray-200 dark:bg-[#272727] dark:hover:bg-[#313131] active:scale-[0.98] text-ninja-dark dark:text-white border border-gray-200 dark:border-white/10 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-ninja-yellow"
             >
-              <ShoppingCart size={20} weight="bold" />
+              <ShoppingCart size={18} weight="bold" className="sm:w-5 sm:h-5" />
               {totalItems > 0 && (
                 <span className="caption-3 absolute -top-1.5 -end-1.5 bg-ninja-red text-white min-w-[20px] h-5 px-1 flex items-center justify-center rounded-full">
                   {totalItems}
@@ -184,7 +185,7 @@ export function Navbar({ profile }: NavbarProps = {}) {
               onClick={() => setMobileMenuOpen((v) => !v)}
               aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={mobileMenuOpen}
-              className="md:hidden relative w-9 h-9 rounded-lg bg-gray-100 hover:bg-gray-200 dark:bg-[#272727] dark:hover:bg-[#313131] border border-gray-200 dark:border-white/10 flex items-center justify-center cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-ninja-yellow"
+              className="md:hidden relative w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-gray-100 hover:bg-gray-200 dark:bg-[#272727] dark:hover:bg-[#313131] border border-gray-200 dark:border-white/10 flex items-center justify-center cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-ninja-yellow"
             >
               <span className="sr-only">{mobileMenuOpen ? 'Close menu' : 'Open menu'}</span>
               <div className="w-4 h-3 relative flex flex-col justify-between">
